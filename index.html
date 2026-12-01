@@ -721,7 +721,11 @@ img { image-rendering: auto; }
 @media (hover: hover) and (pointer: fine) {
   .pj__shot:hover { transform: translateY(-6px) rotate(0deg); }
 }
-.pj__nota { grid-column: 1 / -1; margin-top: 56px; font-size: 15px; color: var(--text-soft); text-align: center; }
+.pj__ir { grid-column: 1 / -1; margin-top: 64px; display: grid; justify-items: center; gap: 18px; }
+.pj__ir .btn { height: 64px; padding: 0 36px; font-size: 19px; }
+.pj__nota { font-size: 15px; color: var(--text-soft); text-align: center; }
+a.navegador, a.celu { display: block; text-decoration: none; cursor: pointer; }
+@media (max-width: 760px) { .pj__ir .btn { width: 100%; justify-content: center; padding: 0 20px; font-size: 17px; white-space: nowrap; } }
 
 @media (max-width: 960px) {
   .pj__info { grid-template-columns: auto 1fr; }
@@ -941,57 +945,60 @@ img { image-rendering: auto; }
         </div>
 
         <figure class="pj__shot pj__a reveal">
-          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com</span></div>
-            <img src="proyectos/egeo/inicio.webp" alt="Portada de la tienda de Egeo Shop: «Del mate a la mopa»" width="1200" height="773" loading="lazy"></div>
+          <a class="navegador" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com</span></div>
+            <img src="proyectos/egeo/inicio.webp" alt="Portada de la tienda de Egeo Shop: «Del mate a la mopa»" width="1200" height="773" loading="lazy"></a>
           <figcaption>La portada: todo lo de la casa en un solo lugar.</figcaption>
         </figure>
 
         <figure class="pj__shot pj__b reveal" style="--d:80ms">
-          <div class="celu celu--scroll"><div class="celu__pantalla"><img src="proyectos/egeo/celular-inicio.webp" alt="La tienda de Egeo Shop completa en el celular" width="390" height="5920" loading="lazy"></div></div>
+          <a class="celu celu--scroll" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="celu__pantalla"><img src="proyectos/egeo/celular-inicio.webp" alt="La tienda de Egeo Shop completa en el celular" width="390" height="5920" loading="lazy"></div></a>
           <figcaption>En el celular, de arriba a abajo.</figcaption>
         </figure>
 
         <figure class="pj__shot pj__c reveal">
-          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
-            <img src="proyectos/egeo/categorias.webp" alt="Categorías de la tienda: cocina, baño, hogar, limpieza, tecnología y utilidad" width="1200" height="963" loading="lazy"></div>
+          <a class="navegador" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="navegador__barra"><i></i><i></i><i></i></div>
+            <img src="proyectos/egeo/categorias.webp" alt="Categorías de la tienda: cocina, baño, hogar, limpieza, tecnología y utilidad" width="1200" height="963" loading="lazy"></a>
           <figcaption>Categorías como en el local.</figcaption>
         </figure>
 
         <figure class="pj__shot pj__d reveal" style="--d:60ms">
-          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
-            <img src="proyectos/egeo/combos.webp" alt="Sección de combos con precio de combo y precio por separado" width="1200" height="1140" loading="lazy"></div>
+          <a class="navegador" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="navegador__barra"><i></i><i></i><i></i></div>
+            <img src="proyectos/egeo/combos.webp" alt="Sección de combos con precio de combo y precio por separado" width="1200" height="1140" loading="lazy"></a>
           <figcaption>Combos que rinden.</figcaption>
         </figure>
 
         <figure class="pj__shot pj__e reveal">
-          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com/products/ventilador-smart</span></div>
-            <img src="proyectos/egeo/producto.webp" alt="Ficha de producto del ventilador smart, con precio y botón para agregar al carrito" width="1200" height="1006" loading="lazy"></div>
+          <a class="navegador" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com/products/ventilador-smart</span></div>
+            <img src="proyectos/egeo/producto.webp" alt="Ficha de producto del ventilador smart, con precio y botón para agregar al carrito" width="1200" height="1006" loading="lazy"></a>
           <figcaption>Cada producto con su ficha clara.</figcaption>
         </figure>
 
         <div class="pj__f">
           <div class="pj__mini">
             <figure class="pj__shot reveal" style="--d:60ms">
-              <div class="celu celu--corto"><div class="celu__pantalla"><img src="proyectos/egeo/celular-producto.webp" alt="Ficha de producto en el celular" width="390" height="1428" loading="lazy"></div></div>
+              <a class="celu celu--corto" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="celu__pantalla"><img src="proyectos/egeo/celular-producto.webp" alt="Ficha de producto en el celular" width="390" height="1428" loading="lazy"></div></a>
             </figure>
             <figure class="pj__shot reveal" style="--d:120ms">
-              <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
-                <img src="proyectos/egeo/mas-vendido.webp" alt="Sección «Lo que más se lleva» con los productos más vendidos" width="1200" height="633" loading="lazy"></div>
+              <a class="navegador" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="navegador__barra"><i></i><i></i><i></i></div>
+                <img src="proyectos/egeo/mas-vendido.webp" alt="Sección «Lo que más se lleva» con los productos más vendidos" width="1200" height="633" loading="lazy"></a>
             </figure>
           </div>
           <figure class="pj__shot reveal">
-            <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com/collections/cocina</span></div>
-              <img src="proyectos/egeo/coleccion.webp" alt="Colección Cocina con escurreplatos, jarras eléctricas y termos" width="1200" height="889" loading="lazy"></div>
+            <a class="navegador" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com/collections/cocina</span></div>
+              <img src="proyectos/egeo/coleccion.webp" alt="Colección Cocina con escurreplatos, jarras eléctricas y termos" width="1200" height="889" loading="lazy"></a>
           </figure>
         </div>
 
         <figure class="pj__shot pj__g reveal">
-          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
-            <img src="proyectos/egeo/verano.webp" alt="Banner de oferta del ventilador smart: «Fresco todo el verano»" width="1200" height="688" loading="lazy"></div>
+          <a class="navegador" href="https://egeoshopuy.com" target="_blank" rel="noopener" aria-label="Abrir la tienda de Egeo Shop"><div class="navegador__barra"><i></i><i></i><i></i></div>
+            <img src="proyectos/egeo/verano.webp" alt="Banner de oferta del ventilador smart: «Fresco todo el verano»" width="1200" height="688" loading="lazy"></a>
           <figcaption>Ofertas que se ven de lejos.</figcaption>
         </figure>
 
-        <p class="pj__nota reveal">El próximo puede ser el tuyo.</p>
+        <div class="pj__ir reveal">
+          <a class="btn btn--accent" href="https://egeoshopuy.com" target="_blank" rel="noopener">Ir a la tienda de Egeo Shop <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="pj__nota">El próximo puede ser el tuyo.</p>
+        </div>
       </div>
     </div>
   </section>
