@@ -679,6 +679,73 @@ img { image-rendering: auto; }
 .chips { gap: 10px; }
 .chip { font-size: 1.1rem; padding: 10px 18px; }
 
+
+/* ── Proyectos ─────────────────────────────────────────── */
+#proyectos { --pad: 220px; --padb: 160px; }
+.pj { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: start; }
+.pj__info { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; padding: 28px 32px; border-radius: 28px; margin-bottom: 16px; }
+.pj__logo { width: 84px; height: 84px; border-radius: 22px; background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px -12px rgba(46,67,224,.45); }
+.pj__logo img { width: 70px; height: 70px; object-fit: contain; }
+.pj__info h3 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -0.03em; line-height: 1; }
+.pj__info p { color: var(--text-soft); margin-top: 10px; max-width: 58ch; }
+.pj__info ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
+.pj__info li { font-size: 14px; padding: 8px 14px; border-radius: var(--radius-chip, 999px); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.pj__info .btn { white-space: nowrap; }
+
+/* Pantallas: navegador y celular */
+.pj__shot { margin: 0; position: relative; transition: transform 400ms var(--ease-out); }
+.pj__shot figcaption { font-size: 14px; color: var(--text-soft); margin-top: 12px; padding-left: 4px; }
+.navegador { border-radius: 16px; overflow: hidden; background: #0B0B0F; box-shadow: 0 2px 0 rgba(255,255,255,.04) inset, 0 40px 80px -30px rgba(11,11,15,.45), 0 0 0 1px rgba(11,11,15,.08); }
+.navegador__barra { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #17171E; }
+.navegador__barra i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.navegador__barra span { margin: 0 auto; font: 500 12px var(--font-mono); color: #B9BBC9; background: rgba(255,255,255,.07); padding: 4px 16px; border-radius: 999px; transform: translateX(-20px); }
+.navegador img { width: 100%; height: auto; }
+.celu { position: relative; width: 100%; aspect-ratio: 390 / 844; border-radius: 44px; padding: 10px; background: #0B0B0F; box-shadow: 0 40px 80px -30px rgba(11,11,15,.55), inset 0 0 0 2px #2a2a33; }
+.celu__pantalla { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #F4F1E9; }
+.celu__pantalla img { width: 100%; height: auto; }
+.celu--scroll .celu__pantalla img { animation: pj-baja 26s cubic-bezier(.45,0,.55,1) infinite alternate; }
+.celu--scroll:hover .celu__pantalla img { animation-play-state: paused; }
+@keyframes pj-baja { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(-85.7%); } }
+.celu::before { content: ""; position: absolute; top: 20px; left: 50%; width: 30%; height: 22px; transform: translateX(-50%); background: #0B0B0F; border-radius: 999px; z-index: 2; }
+.celu--corto::before { display: none; }
+
+.pj__a { grid-column: 1 / 9; }
+.pj__b { grid-column: 9 / 13; grid-row: span 2; padding: 0 18px; }
+.pj__c { grid-column: 1 / 5; transform: rotate(-1.5deg); }
+.pj__d { grid-column: 5 / 9; transform: rotate(1.2deg); margin-top: 28px; }
+.pj__e { grid-column: 1 / 8; margin-top: 24px; }
+.pj__f { grid-column: 8 / 13; margin-top: 24px; display: grid; gap: 20px; }
+.pj__g { grid-column: 1 / -1; margin-top: 24px; }
+.pj__g .navegador img { aspect-ratio: 1200 / 520; object-fit: cover; object-position: center 40%; }
+.pj__mini { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+@media (hover: hover) and (pointer: fine) {
+  .pj__shot:hover { transform: translateY(-6px) rotate(0deg); }
+}
+.pj__nota { grid-column: 1 / -1; margin-top: 56px; font-size: 15px; color: var(--text-soft); text-align: center; }
+
+@media (max-width: 960px) {
+  .pj__info { grid-template-columns: auto 1fr; }
+  .pj__info .btn { grid-column: 1 / -1; justify-self: start; }
+  .pj__a, .pj__c, .pj__d, .pj__e, .pj__f, .pj__g { grid-column: 1 / -1; transform: none; margin-top: 0; }
+  .pj__b { grid-column: 1 / -1; grid-row: auto; max-width: 320px; margin: 0 auto; padding: 0; width: 100%; }
+}
+@media (max-width: 760px) {
+  #proyectos { --pad: 160px; --padb: 110px; }
+  .pj { gap: 28px; }
+  .pj__info { grid-template-columns: 1fr; padding: 22px; gap: 18px; border-radius: 24px; }
+  .pj__logo { width: 64px; height: 64px; border-radius: 18px; }
+  .pj__logo img { width: 54px; height: 54px; }
+  .pj__info .btn { width: 100%; justify-content: center; }
+  .navegador { border-radius: 12px; }
+  .navegador__barra { height: 26px; }
+  .navegador__barra span { font-size: 10px; padding: 3px 10px; }
+  .celu { border-radius: 38px; }
+  .celu__pantalla { border-radius: 29px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celu--scroll .celu__pantalla img { animation: none; }
+  .pj__shot { transition: none; }
+}
 </style>
 </head>
 <body class="t-azul">
@@ -690,6 +757,7 @@ img { image-rendering: auto; }
     <nav aria-label="Principal">
       <ul>
         <li><a href="#que-hacemos">Qué hacemos</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#como">Cómo trabajamos</a></li>
         <li><a href="#para-quien">Para quién</a></li>
         <li><a href="#socios">Nosotros</a></li>
@@ -849,9 +917,88 @@ img { image-rendering: auto; }
     </div>
   </section>
 
-  <div class="tr" aria-hidden="true" data-tr data-sun style="--from:#2E43E0;--to:#0B0B0F"><span class="tr__halo"></span><i class="tr__w tr__w1"></i><i class="tr__w tr__w2"></i><i class="tr__w tr__w3"></i><span class="tr__sun"></span></div>
+
+  <div class="tr" aria-hidden="true" data-tr data-sun style="--from:#2E43E0;--to:#EEF0FA"><span class="tr__halo"></span><i class="tr__w tr__w1"></i><i class="tr__w tr__w2"></i><i class="tr__w tr__w3"></i><span class="tr__sun"></span></div>
+  <!-- Proyectos · niebla -->
+  <section id="proyectos" class="t-niebla blend" style="--from: #2E43E0">
+    <div class="glow" style="right: 6%; top: 18%" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label reveal">Proyectos</span>
+        <h2 class="reveal">Lo que ya está andando.</h2>
+        <p class="lead reveal" style="--d:60ms">Trabajos reales, funcionando hoy. Entrá y probalos vos.</p>
+      </div>
+
+      <div class="pj">
+        <div class="pj__info glass lit reveal">
+          <div class="pj__logo"><img src="https://cdn.shopify.com/s/files/1/0787/2436/6509/files/Firefly_RemoveBackground.png?v=1790365764&amp;width=200" alt="Logo de Egeo Shop" width="70" height="70" loading="lazy"></div>
+          <div>
+            <h3>Egeo Shop</h3>
+            <p>Bazar y hogar en Montevideo. Le hicimos la tienda online de punta a punta: las categorías ordenadas como en el local, combos que rinden y una ficha clara para cada producto. Se compra desde el celular y llega a todo el país.</p>
+            <ul><li>Tienda online</li><li>Shopify</li><li>Diseño a medida</li><li>Pensada para el celular</li></ul>
+          </div>
+          <a class="btn btn--accent" href="https://egeoshopuy.com" target="_blank" rel="noopener">Ver la tienda <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <figure class="pj__shot pj__a reveal">
+          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com</span></div>
+            <img src="proyectos/egeo/inicio.webp" alt="Portada de la tienda de Egeo Shop: «Del mate a la mopa»" width="1200" height="773" loading="lazy"></div>
+          <figcaption>La portada: todo lo de la casa en un solo lugar.</figcaption>
+        </figure>
+
+        <figure class="pj__shot pj__b reveal" style="--d:80ms">
+          <div class="celu celu--scroll"><div class="celu__pantalla"><img src="proyectos/egeo/celular-inicio.webp" alt="La tienda de Egeo Shop completa en el celular" width="390" height="5920" loading="lazy"></div></div>
+          <figcaption>En el celular, de arriba a abajo.</figcaption>
+        </figure>
+
+        <figure class="pj__shot pj__c reveal">
+          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
+            <img src="proyectos/egeo/categorias.webp" alt="Categorías de la tienda: cocina, baño, hogar, limpieza, tecnología y utilidad" width="1200" height="963" loading="lazy"></div>
+          <figcaption>Categorías como en el local.</figcaption>
+        </figure>
+
+        <figure class="pj__shot pj__d reveal" style="--d:60ms">
+          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
+            <img src="proyectos/egeo/combos.webp" alt="Sección de combos con precio de combo y precio por separado" width="1200" height="1140" loading="lazy"></div>
+          <figcaption>Combos que rinden.</figcaption>
+        </figure>
+
+        <figure class="pj__shot pj__e reveal">
+          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com/products/ventilador-smart</span></div>
+            <img src="proyectos/egeo/producto.webp" alt="Ficha de producto del ventilador smart, con precio y botón para agregar al carrito" width="1200" height="1006" loading="lazy"></div>
+          <figcaption>Cada producto con su ficha clara.</figcaption>
+        </figure>
+
+        <div class="pj__f">
+          <div class="pj__mini">
+            <figure class="pj__shot reveal" style="--d:60ms">
+              <div class="celu celu--corto"><div class="celu__pantalla"><img src="proyectos/egeo/celular-producto.webp" alt="Ficha de producto en el celular" width="390" height="1428" loading="lazy"></div></div>
+            </figure>
+            <figure class="pj__shot reveal" style="--d:120ms">
+              <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
+                <img src="proyectos/egeo/mas-vendido.webp" alt="Sección «Lo que más se lleva» con los productos más vendidos" width="1200" height="633" loading="lazy"></div>
+            </figure>
+          </div>
+          <figure class="pj__shot reveal">
+            <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i><span>egeoshopuy.com/collections/cocina</span></div>
+              <img src="proyectos/egeo/coleccion.webp" alt="Colección Cocina con escurreplatos, jarras eléctricas y termos" width="1200" height="889" loading="lazy"></div>
+          </figure>
+        </div>
+
+        <figure class="pj__shot pj__g reveal">
+          <div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i></div>
+            <img src="proyectos/egeo/verano.webp" alt="Banner de oferta del ventilador smart: «Fresco todo el verano»" width="1200" height="688" loading="lazy"></div>
+          <figcaption>Ofertas que se ven de lejos.</figcaption>
+        </figure>
+
+        <p class="pj__nota reveal">El próximo puede ser el tuyo.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tr" aria-hidden="true" data-tr data-sun style="--from:#EEF0FA;--to:#0B0B0F"><span class="tr__halo"></span><i class="tr__w tr__w1"></i><i class="tr__w tr__w2"></i><i class="tr__w tr__w3"></i><span class="tr__sun"></span></div>
   <!-- Cómo trabajamos · negro -->
-  <section id="como" class="como t-negro blend" style="--from: #2E43E0">
+  <section id="como" class="como t-negro blend" style="--from: #EEF0FA">
     <div class="wire" aria-hidden="true"><canvas id="wire"></canvas></div>
     <div class="glow" style="left: -10%; bottom: -10%" aria-hidden="true"></div>
     <div class="wrap">
