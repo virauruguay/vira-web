@@ -115,6 +115,7 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 | `og.png` | Imagen de 1200×630 que aparece al compartir el link. |
 | `404.html` | Página para direcciones que no existen. |
 | `robots.txt` y `sitemap.xml` | Indicaciones para buscadores. |
+| `marca/`, `anuncios/`, `paginas-web/` | Una página por servicio, para aparecer en Google buscando cada servicio. Usan `servicio.css`. Si se agrega otra, sumarla a `sitemap.xml`. |
 | `.nojekyll` | Hace que GitHub Pages publique los archivos tal cual. |
 | `CNAME` | Lo crea GitHub con el dominio. No borrarlo. |
 | `CLAUDE.md` | Este archivo. |
