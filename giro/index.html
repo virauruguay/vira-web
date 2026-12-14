@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un giro gratis: le hacemos la web y la marca a un negocio · VIRA</title>
+<meta name="description" content="Nominá un negocio de Uruguay y VIRA le hace la web y la marca gratis. Nominaciones del 4 al 17 de enero de 2027.">
+<link rel="canonical" href="https://vira.com.uy/giro/">
+<meta name="theme-color" content="#2E43E0">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="VIRA">
+<meta property="og:url" content="https://vira.com.uy/giro/">
+<meta property="og:title" content="Un giro gratis · VIRA">
+<meta property="og:description" content="Le hacemos la web y la marca gratis a un negocio de Uruguay. Nominalo.">
+<meta property="og:image" content="https://vira.com.uy/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/servicio.css">
+<style>
+.pasos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.pasos li{counter-increment:p;background:var(--blanco);border-radius:20px;padding:18px 20px 18px 64px;position:relative;margin:0}
+.pasos li::before{content:counter(p);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--azul);color:var(--blanco);font-weight:800;display:grid;place-items:center;font-size:16px}
+.premio{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:8px}
+.premio div{background:var(--azul);color:var(--blanco);border-radius:20px;padding:20px}
+.premio strong{display:block;font-size:20px;margin-bottom:4px}
+.nota{font-size:15px;color:#45454A}
+form{background:var(--blanco);border-radius:22px;padding:24px;display:grid;gap:18px}
+label{font-weight:800;display:block;margin-bottom:6px}
+.ayuda{font-weight:400;font-size:15px;color:#45454A;display:block;margin-top:2px}
+input[type=text],textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #D6D9E8;border-radius:14px;background:var(--niebla);color:var(--negro);min-height:48px}
+input[type=text]:focus,textarea:focus{outline:3px solid var(--azul);outline-offset:1px;border-color:var(--azul)}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;min-height:44px}
+.check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--azul);flex:none}
+.error{color:#B3261E;font-size:15px;font-weight:500;margin:6px 0 0;min-height:0}
+.error:empty{display:none}
+button.btn{border:0;font:inherit;font-weight:800;cursor:pointer;justify-self:start}
+button.btn:active{transform:scale(.97)}
+.estado{background:var(--azul);color:var(--blanco);border-radius:22px;padding:24px;font-size:20px;font-weight:800}
+.alt{font-size:15px}
+details{background:var(--blanco);border-radius:20px;padding:4px 20px;margin-top:12px}
+summary{font-weight:800;min-height:48px;display:flex;align-items:center;cursor:pointer}
+details ol{padding-left:20px}
+details li{margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal"><a href="/">vira</a><a class="volver" href="/">Volver a VIRA</a></nav>
+    <h1>Un giro gratis.</h1>
+    <p class="lead">Le hacemos la web y la marca a un negocio de Uruguay. Sin costo. Vos nos decís a cuál.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="t-premio">
+    <h2 id="t-premio">Qué se lleva el negocio</h2>
+    <div class="premio">
+      <div><strong>Una web</strong>De una página, pensada para el celular, con botón de WhatsApp.</div>
+      <div><strong>Su marca, prolija</strong>Logo, colores y tipografías, ajustados por nosotros.</div>
+      <div><strong>Su Instagram</strong>Foto de perfil, biografía y portadas de destacadas con la marca nueva.</div>
+    </div>
+    <p class="nota">La web va en el dominio que ya tenga el negocio. Si no tiene, lo compra a su nombre. El alojamiento corre por nuestra cuenta.</p>
+  </section>
+
+  <section aria-labelledby="t-como">
+    <h2 id="t-como">Cómo nominar</h2>
+    <ol class="pasos">
+      <li>Seguí a <a href="https://instagram.com/vira.uruguay" rel="noopener">@vira.uruguay</a> en Instagram.</li>
+      <li>Completá el formulario de acá abajo con el negocio que se merece el giro. Puede ser el tuyo.</li>
+      <li>También podés etiquetarlo en los comentarios de nuestro reel del concurso.</li>
+    </ol>
+    <p class="nota">Nominaciones abiertas desde el lunes 4 de enero de 2027 a las 19:30 hasta el domingo 17 de enero a las 23:59. El ganador se anuncia el miércoles 20 de enero en Instagram.</p>
+  </section>
+
+  <section aria-labelledby="t-form" id="nominar">
+    <h2 id="t-form">Nominá un negocio</h2>
+    <div class="estado" id="estado" hidden></div>
+    <form id="form" novalidate>
+      <div>
+        <label for="yo">Tu usuario de Instagram <span class="ayuda">Lo usamos para ver que nos sigas: solo valen nominaciones de seguidores.</span></label>
+        <input type="text" id="yo" name="yo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@tuusuario" maxlength="40" aria-describedby="e-yo">
+        <p class="error" id="e-yo" role="alert"></p>
+      </div>
+      <div>
+        <label for="negocio">Usuario de Instagram del negocio</label>
+        <input type="text" id="negocio" name="negocio" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@negocio" maxlength="40" aria-describedby="e-negocio">
+        <p class="error" id="e-negocio" role="alert"></p>
+      </div>
+      <div>
+        <label for="porque">¿Por qué se merece el giro? <span class="ayuda">Una o dos frases alcanzan.</span></label>
+        <textarea id="porque" name="porque" maxlength="300" aria-describedby="e-porque"></textarea>
+        <p class="error" id="e-porque" role="alert"></p>
+      </div>
+      <div>
+        <label class="check"><input type="checkbox" id="sigo"><span>Sigo a @vira.uruguay en Instagram.</span></label>
+        <label class="check"><input type="checkbox" id="bases"><span>Leí y acepto las <a href="#bases">bases</a>.</span></label>
+        <p class="error" id="e-checks" role="alert"></p>
+      </div>
+      <button class="btn" type="submit">Mandar por WhatsApp</button>
+      <p class="alt">Se abre WhatsApp con tu nominación escrita: solo tenés que tocar enviar. ¿No usás WhatsApp? <a href="https://ig.me/m/vira.uruguay" rel="noopener">Mandanos lo mismo por mensaje en Instagram</a>.</p>
+    </form>
+  </section>
+
+  <section aria-labelledby="t-eleccion">
+    <h2 id="t-eleccion">Cómo elegimos</h2>
+    <p>No es un sorteo. Elegimos nosotros, con estos criterios:</p>
+    <ul>
+      <li>Que el giro se vaya a notar: cuánto puede mejorar cómo se ve el negocio hoy.</li>
+      <li>Que el negocio esté funcionando en Uruguay y tenga Instagram propio.</li>
+      <li>Que el dueño o la dueña se comprometa a usar lo que hagamos.</li>
+    </ul>
+    <p>Las nominaciones nos muestran qué negocios quiere la gente, pero no deciden solas.</p>
+  </section>
+
+  <section aria-labelledby="t-bases" id="bases">
+    <h2 id="t-bases">Bases</h2>
+    <details>
+      <summary>Leer las bases completas</summary>
+      <ol>
+        <li><strong>Organiza.</strong> VIRA, agencia de publicidad y marca de Nicolás Castelló y Román Benítez, Montevideo, Uruguay. Instagram: @vira.uruguay.</li>
+        <li><strong>Fechas.</strong> Las nominaciones se reciben desde el lunes 4 de enero de 2027 a las 19:30 hasta el domingo 17 de enero de 2027 a las 23:59 (hora de Uruguay). El ganador se anuncia el miércoles 20 de enero de 2027 en @vira.uruguay.</li>
+        <li><strong>Quién puede participar.</strong> Cualquier persona mayor de 18 años que viva en Uruguay puede nominar un negocio, propio o ajeno. El negocio nominado tiene que estar funcionando en Uruguay y tener una cuenta de Instagram.</li>
+        <li><strong>Cómo se participa.</strong> Seguir a @vira.uruguay y nominar un negocio en vira.com.uy/giro, con tu usuario de Instagram, el usuario del negocio y una frase de por qué se merece el giro, o etiquetando al negocio en los comentarios del reel del concurso en @vira.uruguay. Solo valen las nominaciones de cuentas que sigan a @vira.uruguay al cierre; lo verificamos antes de elegir. Se puede nominar más de un negocio. Las nominaciones muestran el interés de la gente, pero no deciden solas: nominar muchas veces el mismo negocio no le asegura ganar.</li>
+        <li><strong>El premio.</strong> Para un solo negocio: una web de una página, adaptada a celulares, con botón de WhatsApp; un ajuste de identidad (logo prolijo, colores y tipografías); y esa identidad aplicada en la web y en su Instagram (foto de perfil, biografía y portadas de destacadas). No incluye tienda online, carga de productos, plata para anuncios, impresión ni mantenimiento después de la entrega. La web se publica en el dominio que ya tenga el negocio; si no tiene, el ganador compra uno a su nombre. VIRA publica la web sin costo de alojamiento para el ganador. El premio no se cambia por dinero ni se transfiere a otro negocio.</li>
+        <li><strong>Cómo se elige.</strong> No hay sorteo. El ganador lo eligen Nicolás Castelló y Román Benítez con los criterios de esta página. La cantidad de nominaciones se tiene en cuenta, pero no decide sola el resultado.</li>
+        <li><strong>Aceptación.</strong> Antes de anunciarlo, contactamos al negocio elegido. Si no responde en 3 días hábiles o no acepta, elegimos otro con los mismos criterios.</li>
+        <li><strong>Qué acepta el ganador.</strong> Participar del trabajo (una charla inicial, devoluciones y la aprobación final) y que VIRA muestre el proceso, el antes y el después, y los resultados reales que el negocio decida compartir. VIRA no publica ningún número sin la autorización del negocio.</li>
+        <li><strong>Datos personales.</strong> Usamos los datos de las nominaciones solo para este concurso y para contactar al negocio elegido. No los vendemos ni los compartimos. Podés pedir tus datos o que los borremos escribiendo a <a href="mailto:vira.uruguay@gmail.com">vira.uruguay@gmail.com</a>.</li>
+        <li><strong>Instagram.</strong> Esta promoción no está patrocinada, avalada, administrada ni asociada en modo alguno a Instagram ni a Meta.</li>
+        <li><strong>Cambios.</strong> Si por un motivo ajeno a VIRA hay que cambiar alguna fecha, se avisa en @vira.uruguay. Participar significa aceptar estas bases.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>¿Conocés un negocio que se merece un giro?</h2>
+    <a class="btn" href="#nominar">Nominalo</a>
+    <div class="otros"><a href="/paginas-web/">Páginas web</a><a href="/marca/">Diseño de marca</a><a href="/anuncios/">Anuncios pagos</a></div>
+  </div>
+</div>
+<footer>© 2026 VIRA · Publicidad con otra vuelta · Uruguay</footer>
+
+<script>
+(function () {
+  /* Fechas en hora de Uruguay (UTC-3). Para probar antes de abrir: agregar ?prueba=1 a la dirección. */
+  var ABRE = new Date('2027-01-04T19:30:00-03:00');
+  var CIERRA = new Date('2027-01-17T23:59:59-03:00');
+  var prueba = /[?&]prueba=1/.test(location.search);
+  var ahora = new Date();
+  var form = document.getElementById('form');
+  var estado = document.getElementById('estado');
+
+  if (!prueba && ahora < ABRE) {
+    form.hidden = true; estado.hidden = false;
+    estado.textContent = 'Las nominaciones abren el lunes 4 de enero a las 19:30. Seguinos en Instagram para no perdértelo.';
+    return;
+  }
+  if (!prueba && ahora > CIERRA) {
+    form.hidden = true; estado.hidden = false;
+    estado.textContent = 'Las nominaciones cerraron el 17 de enero. El ganador se anuncia el 20 de enero en @vira.uruguay.';
+    return;
+  }
+
+  /* El número de WhatsApp no se repite acá: se toma de la constante CONTACTO de la página principal. */
+  var numero = null;
+  var pedido = fetch('/', { cache: 'force-cache' })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      var m = html.match(/whatsapp:\s*'(\d{8,15})'/);
+      if (m) numero = m[1];
+    })
+    .catch(function () {});
+
+  function usuario(v) {
+    v = v.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?].*$/, '').replace(/^@+/, '');
+    return v;
+  }
+  function valido(u) { return /^[A-Za-z0-9._]{1,30}$/.test(u); }
+  function marcar(id, msj) { document.getElementById('e-' + id).textContent = msj; }
+
+  ['yo', 'negocio', 'porque'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () { marcar(id, ''); });
+  });
+  ['sigo', 'bases'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', function () { marcar('checks', ''); });
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var yo = usuario(document.getElementById('yo').value);
+    var negocio = usuario(document.getElementById('negocio').value);
+    var porque = document.getElementById('porque').value.trim();
+    var ok = true;
+    if (!valido(yo)) { marcar('yo', 'Escribí tu usuario de Instagram, por ejemplo @tuusuario.'); ok = false; }
+    if (!valido(negocio)) { marcar('negocio', 'Escribí el usuario de Instagram del negocio, por ejemplo @negocio.'); ok = false; }
+    else if (valido(yo) && yo.toLowerCase() === 'vira.uruguay') { marcar('yo', 'Poné tu propio usuario.'); ok = false; }
+    if (porque.length < 3) { marcar('porque', 'Contanos en una frase por qué se lo merece.'); ok = false; }
+    if (!document.getElementById('sigo').checked || !document.getElementById('bases').checked) {
+      marcar('checks', 'Para nominar tenés que seguirnos y aceptar las bases.'); ok = false;
+    }
+    if (!ok) {
+      var e = form.querySelector('.error:not(:empty)');
+      var campo = e && e.parentNode.querySelector('input,textarea');
+      if (campo) campo.focus();
+      return;
+    }
+
+    var texto = 'Nominación para "Un giro gratis"\n' +
+      'Mi Instagram: @' + yo + '\n' +
+      'Negocio: @' + negocio + '\n' +
+      'Por qué: ' + porque;
+
+    pedido.then(function () {
+      if (numero) {
+        location.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+      } else {
+        form.hidden = true; estado.hidden = false;
+        estado.innerHTML = '';
+        var p = document.createElement('p'); p.style.margin = '0 0 12px';
+        p.textContent = 'No pudimos abrir WhatsApp. Copiá este texto y mandánoslo por mensaje en Instagram:';
+        var pre = document.createElement('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.style.font = '500 16px/1.5 Figtree, system-ui, sans-serif';
+        pre.textContent = texto;
+        var a = document.createElement('a'); a.className = 'btn'; a.href = 'https://ig.me/m/vira.uruguay'; a.rel = 'noopener'; a.textContent = 'Abrir Instagram';
+        estado.appendChild(p); estado.appendChild(pre); estado.appendChild(a);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
