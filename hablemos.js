@@ -45,7 +45,7 @@
 .guia-aviso{flex:1;color:#ffb38a;font-size:14.5px}
 .guia-seguir{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--mandarina);color:var(--negro);font-weight:800;font-size:17px;transition:transform .15s cubic-bezier(.23,1,.32,1),opacity .2s}
 .guia-seguir:active{transform:scale(.97)}
-@media (max-width:640px){.guia-ops,.guia-ops.chicas{grid-template-columns:1fr}.guia-campos{grid-template-columns:1fr}.guia-paso{min-height:0}.guia-nav{flex-wrap:wrap}.guia-seguir{flex:1;justify-content:center}.guia-aviso{order:3;flex-basis:100%}}
+@media (max-width:640px){.guia-nav{min-height:76px}.guia-aviso{flex:1 1 100%;min-height:22px;order:3}.guia-ops,.guia-ops.chicas{grid-template-columns:1fr}.guia-campos{grid-template-columns:1fr}.guia-paso{min-height:0}.guia-nav{flex-wrap:wrap}.guia-seguir{flex:1;justify-content:center}.guia-aviso{order:3;flex-basis:100%}}
 `;
   document.head.append(st);
 })();
@@ -95,6 +95,11 @@
     void caja.offsetWidth;
     caja.classList.add("entra");
     if (enfocar) caja.querySelector("legend").focus({ preventScroll: true });
+    caja.style.minHeight = Math.max(parseFloat(caja.style.minHeight) || 0, caja.offsetHeight) + "px";
+    if (enfocar) {
+      const g = caja.closest(".guia").getBoundingClientRect();
+      if (g.top < 70 || g.bottom > innerHeight - 10) caja.closest(".guia").scrollIntoView({ block: "center", behavior: "auto" });
+    }
   }, guardar2 = function() {
     const p = pasos()[i], v = (n) => [...caja.querySelectorAll(`[name="${n}"]:checked`)].map((x) => x.value);
     if (p === "que") {
@@ -166,5 +171,33 @@
       seguir.click();
     }
   });
+  const medirTodo = () => {
+    const gq = r.que, gi = i, gm = r.msj;
+    let mx = 0;
+    caja.style.minHeight = "";
+    for (const q of [[], ["marca"], ["anuncios"], ["redes"], ["web"]]) {
+      r.que = q;
+      const n = pasos().length;
+      for (let k = 0; k < n; k++) {
+        i = k;
+        pintar2(false);
+        caja.style.minHeight = "";
+        mx = Math.max(mx, caja.offsetHeight);
+      }
+    }
+    r.que = gq;
+    r.msj = gm;
+    i = gi;
+    pintar2(false);
+    caja.style.minHeight = mx + "px";
+  };
   pintar2(false);
+  medirTodo();
+  let anchoMedido = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== anchoMedido) {
+      anchoMedido = innerWidth;
+      medirTodo();
+    }
+  });
 }
