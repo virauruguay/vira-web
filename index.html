@@ -6,6 +6,7 @@
 <title>VIRA · Agencia de marca, anuncios y páginas web en Uruguay</title>
 <meta name="description" content="Agencia de marca, anuncios pagos y páginas web para negocios de Montevideo y todo Uruguay, en un mismo equipo. Publicidad con otra vuelta.">
 <meta name="theme-color" content="#2E43E0">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://vira.com.uy/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -2159,6 +2160,30 @@ nav.solida {
   const f = () => nav.classList.toggle("solida", scrollY > innerHeight * 0.6);
   addEventListener("scroll", f, { passive: true });
   f();
+}
+</script>
+<script>{
+  const sec = document.getElementById("que-hacemos");
+  const pasos = [...document.querySelectorAll(".qh .paso")];
+  const cierre = document.getElementById("cierre"), desl = document.getElementById("deslizar");
+  const celu = document.getElementById("qh-celu"), red = document.getElementById("qh-red");
+  let pendiente = false;
+  const texto = () => {
+    pendiente = false;
+    if (sec.classList.contains("sin3d")) return;
+    const r = sec.getBoundingClientRect();
+    const p = Math.min(Math.max(-r.top / (r.height - innerHeight), 0), 1);
+    const a = p < 0.29 ? 0 : p < 0.5 ? 1 : p < 0.71 ? 2 : 3;
+    pasos.forEach((el, i) => el.classList.toggle("activo", i === a));
+    cierre.classList.toggle("ver", p > 0.92);
+    desl.classList.toggle("fuera", p > 0.04);
+    celu.classList.toggle("ver", p > 0.82);
+    red.classList.toggle("ver", p > 0.52 && p <= 0.8);
+  };
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(texto); } };
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  texto();
 }
 </script>
 <script type="importmap">
@@ -5095,8 +5120,9 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
         io.disconnect();
         ok();
       }
-    }, { rootMargin: "100% 0px" });
+    }, { rootMargin: "250% 0px" });
     io.observe(seccion);
+    if (movil) addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { io.disconnect(); ok(); }, { timeout: 4e3 }), 5e3), { once: true });
   });
   let renderer;
   try {
@@ -5947,6 +5973,13 @@ nav .wa::after {
   translate: 0 0;
   filter: none;
 }
+@media (pointer: coarse) {
+  .aparece {
+    filter: none;
+    translate: 0 16px;
+    transition: opacity .5s ease-out, translate .5s ease-out, transform .6s cubic-bezier(.23, 1, .32, 1), box-shadow .6s;
+  }
+}
 .ir,
 .hablemos {
   position: relative;
@@ -6050,12 +6083,12 @@ nav .wa::after {
         en.target.classList.add("visto");
         io.unobserve(en.target);
       }
-    }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }), { threshold: 0, rootMargin: "0px 0px 20% 0px" });
     grupos.forEach((g) => {
       let i = 0;
       g.forEach((sel) => document.querySelectorAll(sel).forEach((el) => {
         el.classList.add("aparece");
-        el.style.transitionDelay = i++ * 90 + "ms";
+        el.style.transitionDelay = Math.min(i++, 4) * 60 + "ms";
         io.observe(el);
         el.addEventListener("transitionend", () => {
           el.style.transitionDelay = "";
