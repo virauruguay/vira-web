@@ -111,7 +111,13 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 ### Archivos
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La web completa en un solo archivo: HTML, estilos, scripts y logos embebidos. |
+| `index.html` | La portada. Desde el 16/12/2026 es la "web remix": ciudad 3D de noche (three.js desde CDN), el ticket del juego «Dale una vuelta», «Qué hacemos» (la panadería que se despierta al deslizar, en 4 pasos), la entrada al portfolio, el formulario guiado «Hablemos» y el pie con las hojas legales (Términos, Privacidad, Bases y Créditos). |
+| `portfolio.html` | La ciudad VIRA en 3D: cada edificio es un proyecto. |
+| `vuelta.html` | El juego «Dale una vuelta» en página propia. |
+| `hablemos.js` | El formulario guiado que arma el mensaje de WhatsApp. El paso de presupuesto está apagado (`PRESUPUESTO = false`) hasta definir los rangos. |
+| `contacto.js` | El número de WhatsApp (`window.VIRA.numero`), confirmado por los dos socios. |
+| `intro.mp4` | La pantalla de carga: el logo de vidrio, una vez por visita. |
+| `modelos/` | Autos, camión, taxi y personas en 3D. Licencias y autores en la hoja de Créditos. |
 | `og.png` | Imagen de 1200×630 que aparece al compartir el link. |
 | `404.html` | Página para direcciones que no existen. |
 | `robots.txt` y `sitemap.xml` | Indicaciones para buscadores. |
@@ -120,25 +126,11 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 | `CNAME` | Lo crea GitHub con el dominio. No borrarlo. |
 | `CLAUDE.md` | Este archivo. |
 
-### Cómo está armado `index.html`
-- **Base:** la versión "v2" de la web. Encima se sumaron liquid morph, vidrio, partículas, wireframe y halftone.
-- **Secciones (por `id`):** `#hero`, `#problema`, `#que-hacemos`, `#como`, `#para-quien`, `#socios`, `#hablemos` y el `footer`.
-- **Efectos:**
-  - Portada: líquido en WebGL (`#liquid`), manchas de color que se funden y siguen al mouse, solo en la mitad derecha.
-  - Placas de vidrio (`.glass`): servicios, pilares, pasos, formulario.
-  - Halftone en canvas: divisores (`.htc`), el símbolo de fondo (`.htart`) y las esquinas de las tarjetas (`.htcorner`).
-  - Cómo trabajamos: el símbolo en wireframe 3D en WebGL (`#wire`), que gira un cuarto de vuelta por paso.
-  - Cierre: el símbolo hecho de partículas (`#field`), detrás del formulario.
-- **Rendimiento:** los efectos se pausan cuando no se ven y bajan la calidad solos si el equipo no da abasto. Las olas entre secciones se mueven con `transform`. Las manchas de fondo están quietas, porque moverlas detrás del vidrio es costoso.
-- **Accesibilidad:** botón "Pausar movimiento", respeto de `prefers-reduced-motion`, zonas de toque de 44 px, contraste según la paleta.
-- **Logos:** en vector (SVG embebido) para que se vean nítidos.
-
-### Scroll suave y animaciones (GSAP + Lenis)
-- Al final de `index.html` se cargan desde CDN **GSAP 3.15 + ScrollTrigger** y **Lenis 1.3.29** (scroll suave), sincronizados: Lenis avisa a ScrollTrigger en cada scroll y corre dentro del `gsap.ticker`.
-- Lenis no se activa con `prefers-reduced-motion`, y con el botón "Pausar movimiento" el scroll vuelve a ser normal (sin inercia). Los anclas (`#como`, etc.) siguen respetando el `scroll-padding-top`.
-- La instancia queda en `window.viraLenis`. Para animar al scrollear, usar `gsap` + `ScrollTrigger` (ya registrado); no crear otro loop de `requestAnimationFrame` para el scroll.
-- Guías para Claude Code en `.claude/skills/`: las oficiales de GSAP (`gsap-*`, de greensock/gsap-skills) y de Lenis (`lenis`, de darkroomengineering/lenis). Seguirlas al tocar animaciones o scroll.
-- **React Bits** (reactbits.dev) es para proyectos en React. Esta web no usa React: si se quiere un efecto de ahí, se rehace en JavaScript puro con GSAP.
+### Cómo está armada la web remix
+- Los archivos que se suben no llevan comentarios internos: la versión de trabajo, comentada, vive en el artefacto «VIRA remix, web» de Claude. Cambiar ahí y volver a generar los archivos limpios.
+- La ciudad se pausa cuando no se ve y en el celular baja la calidad (30 cuadros por segundo, menos lluvia y reflejos).
+- Si el navegador no tiene WebGL, la portada muestra una versión quieta en vez de trabarse.
+- Respeta `prefers-reduced-motion`: sin animaciones de botones, apariciones ni pantalla de carga.
 
 ### Contacto en la web
 Se configura en la constante `CONTACTO`, al principio del `<script>` principal de `index.html`:
