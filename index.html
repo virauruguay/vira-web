@@ -63,6 +63,12 @@ html {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  background:
+    radial-gradient(
+      55% 45% at 62% 38%,
+      rgba(46, 67, 224, .4),
+      rgba(46, 67, 224, 0) 70%),
+    linear-gradient(#05060a, #0b0d18);
 }
 .portada > canvas {
   position: absolute;
@@ -129,7 +135,8 @@ html {
     sessionStorage.setItem("vira-intro", "1");
   } catch (e) {
   }
-  if (visto || matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
+  const celu = innerWidth < 760 || matchMedia("(pointer:coarse)").matches;
+  if (visto || celu || matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
   else {
     document.documentElement.style.overflow = "hidden";
     const t0 = performance.now();
@@ -141,7 +148,7 @@ html {
     };
     const probar = () => {
       const ya = performance.now() - t0, lista = !document.getElementById("carga");
-      if (termino && lista || termino && ya > 7e3 || ya > 12e3) salir();
+      if (termino && lista || termino && ya > 4e3 || ya > 6e3) salir();
       else setTimeout(probar, 150);
     };
     v.addEventListener("ended", () => termino = true);
