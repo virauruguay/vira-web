@@ -3150,7 +3150,7 @@ import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
     if (!quieto) t += dt;
     for (const sm of sem) {
       const e = estado(sm.eje, t);
-      sm.luces.forEach((l, i) => l.l.material = 2 - i === e ? l.on : l.off);
+      sm.luces.forEach((l, i) => l.l.material = i === e ? l.on : l.off);
       senalPeatonal(sm, estado(sm.eje, t) === 0 && estado(sm.eje === "x" ? "z" : "x", t) === 2);
     }
     for (const a of autos) {

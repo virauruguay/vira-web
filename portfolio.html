@@ -777,8 +777,8 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
     for (const sm of sems) {
       const e = estado(sm.eje, t);
       sm.luces.forEach((l, i) => {
-        l.m.color.set(2 - i === e ? l.c : "#2a2c33");
-        if (2 - i === e) l.m.color.multiplyScalar(2.2);
+        l.m.color.set(i === e ? l.c : "#2a2c33");
+        if (i === e) l.m.color.multiplyScalar(2.2);
       });
     }
     for (const a of autos) {
