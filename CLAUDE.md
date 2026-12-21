@@ -10,7 +10,7 @@ Este archivo explica qué es VIRA, cómo es la marca y cómo está armada esta w
 
 **VIRA** es una agencia de Uruguay que hace **marca, anuncios pagos y sitios web**, en un mismo equipo.
 
-- **Socios:** Nicolás Castelló y Román Benítez. El cliente habla siempre directo con los socios.
+- **Equipo:** dos socios. El cliente habla siempre directo con ellos. Sus nombres no se publican en ningún archivo de este repositorio ni en la web.
 - **Propósito:** ayudar a negocios chicos (de preferencia con productos propios) a lograr mejores resultados, progresar y verse más profesionales y creativos.
 - **Promesa:** crecer más rápido y verse como los grandes, a la escala de cada negocio.
 - **Lema:** *Publicidad con otra vuelta.*
@@ -156,7 +156,7 @@ const CONTACTO = { whatsapp: '598XXXXXXXX', email: 'vira.uruguay@gmail.com', ins
 
 ## Cómo trabajamos de a dos
 
-Nicolás y Román trabajan cada uno con su propio Claude sobre `vira-web` (este repositorio) y `vira` (el proyecto de marca, privado). Estas reglas valen en los dos repositorios.
+Los dos socios trabajan cada uno con su propio Claude sobre `vira-web` (este repositorio) y `vira` (el proyecto de marca, privado). Estas reglas valen en los dos repositorios.
 
 - **Antes de empezar cualquier tarea:** `git pull` en `vira` y en `vira-web`. Puede que el otro socio haya subido algo.
 - **Al terminar:** commit y push con un mensaje claro en español. Nunca dejar trabajo sin subir.
