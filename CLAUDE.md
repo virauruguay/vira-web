@@ -2,7 +2,7 @@
 
 Este archivo explica qué es VIRA, cómo es la marca y cómo está armada esta web, para que cualquier persona o asistente (por ejemplo, Claude Code) pueda trabajar en el repositorio sin preguntar lo básico.
 
-> **Este repositorio es público.** GitHub Pages publica todos los archivos de la raíz, incluido este. No agregar acá teléfonos, direcciones, datos de clientes, precios internos, contraseñas ni nada privado.
+> **Este repositorio es público.** Cualquiera puede leer este archivo en GitHub, aunque la web no lo publica (ver `_config.yml`). No agregar acá teléfonos, direcciones, datos de clientes, precios internos, contraseñas ni nada privado.
 
 ---
 
@@ -122,7 +122,7 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 | `404.html` | Página para direcciones que no existen. |
 | `robots.txt` y `sitemap.xml` | Indicaciones para buscadores. |
 | `marca/`, `anuncios/`, `paginas-web/` | Una página por servicio, para aparecer en Google buscando cada servicio. Usan `servicio.css`. Si se agrega otra, sumarla a `sitemap.xml`. |
-| `.nojekyll` | Hace que GitHub Pages publique los archivos tal cual. |
+| `_config.yml` | Le dice a GitHub Pages qué archivos **no** publicar (este `CLAUDE.md`, `LEEME.txt`). Las carpetas que empiezan con punto, como `.claude/`, tampoco se publican. Si se agrega un archivo interno, sumarlo a `exclude`. |
 | `CNAME` | Lo crea GitHub con el dominio. No borrarlo. |
 | `CLAUDE.md` | Este archivo. |
 

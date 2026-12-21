@@ -6,7 +6,7 @@ Archivos (todos van sueltos en la raíz del repositorio):
   404.html      Página que se muestra si alguien entra a una dirección que no existe.
   robots.txt    Indicaciones para buscadores.
   sitemap.xml   Mapa del sitio para buscadores.
-  .nojekyll     Le avisa a GitHub Pages que publique los archivos tal cual.
+  _config.yml   Le dice a GitHub Pages qué archivos internos no publicar.
 
 Contacto: se carga en la constante CONTACTO, al inicio del <script> grande de index.html.
 Dominio: vira.com.uy (ya está puesto en el enlace canónico, la imagen para compartir y el sitemap).

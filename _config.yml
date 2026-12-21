@@ -1,0 +1,8 @@
+exclude:
+  - CLAUDE.md
+  - LEEME.txt
+  - _config.yml
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
