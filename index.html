@@ -282,6 +282,14 @@ nav.solida {
   letter-spacing: -.045em;
   max-width: 10ch;
 }
+.hero .que {
+  margin: 14px 0 0;
+  max-width: 32ch;
+  font-weight: 700;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.3;
+  text-wrap: balance;
+}
 .btns {
   display: flex;
   flex-wrap: wrap;
@@ -338,6 +346,7 @@ nav.solida {
 
 <section class="hero">
   <h1>Publicidad con otra vuelta.</h1>
+  <p class="que">Diseñamos tu marca, tus redes y tu web. En Uruguay.</p>
   <div class="btns"><a class="b1" href="#hablemos">Hablemos</a><a class="b2" href="portfolio.html">Ver trabajos</a></div>
 </section>
 
@@ -1560,6 +1569,11 @@ nav.solida {
     min-height: 28px;
     font-size: 9.5px;
     margin: auto 8px 9px;
+  }
+}
+@media (max-width:760px) {
+  .qh.sin3d .qh-celu {
+    display: none;
   }
 }
 </style>
