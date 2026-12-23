@@ -8,7 +8,7 @@ Este archivo explica qué es VIRA, cómo es la marca y cómo está armada esta w
 
 ## 1. La empresa
 
-**VIRA** es una agencia de Uruguay que hace **marca, anuncios pagos y sitios web**, en un mismo equipo.
+**VIRA** es una agencia de Uruguay que hace **marca, diseño para redes, cartelería y sitios web**, en un mismo equipo. **No ofrece anuncios pagos** (desde diciembre de 2026).
 
 - **Equipo:** dos socios. El cliente habla siempre directo con ellos. Sus nombres no se publican en ningún archivo de este repositorio ni en la web.
 - **Propósito:** ayudar a negocios chicos (de preferencia con productos propios) a lograr mejores resultados, progresar y verse más profesionales y creativos.
@@ -24,19 +24,18 @@ VIRA se ubica entre dos opciones que el cliente siente como malas:
 
 ### Servicios
 1. **Marca:** logo, colores y tipografía, piezas para redes, cartelería.
-2. **Anuncios pagos:** campañas en redes, piezas de anuncio, seguimiento y números claros. Medidos, no adivinados.
-3. **Sitios web:** diseño a medida, pensados para el celular, con contacto directo y la misma marca que los anuncios.
+2. **Redes, carteles y folletos:** plan de contenido y diseño. Publicar, imprimir y pautar queda por cuenta del cliente.
+3. **Sitios web:** diseño a medida, pensados para el celular, con contacto directo y la misma marca que las redes.
 
 ### Para quién
 **Cualquier tipo de negocio. Todo negocio sirve.** Ejemplos: comercios, tiendas online, cafés y restaurantes, profesionales, salud y bienestar, oficios y talleres, emprendimientos, locales por abrir.
 
 VIRA no se limita a gastronomía.
 
-### Cómo trabajamos (4 pasos)
+### Cómo trabajamos (3 pasos)
 1. **Charlamos:** cuestionario corto sobre el negocio, su gente y adónde quiere llegar.
 2. **Armamos tu marca y tu sitio:** partimos de referencias reales, mostramos opciones con opinión honesta y decide el cliente.
-3. **Salimos con anuncios:** campañas que se ven como la marca y apuntan a que venga gente.
-4. **Te mostramos los números:** qué se hizo y qué resultado dio, en simple.
+3. **Diseñamos tus redes y tu cartelería:** piezas que se ven como la marca, listas para publicar o imprimir.
 
 ### Regla de oro
 **No se inventan casos, clientes, testimonios, números ni resultados.** Si no hay dato real, no hay número. Esto vale para la web, las redes y cualquier pieza.
@@ -111,7 +110,7 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 ### Archivos
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La portada. Desde el 16/12/2026 es la "web remix": ciudad 3D de noche (three.js desde CDN), el ticket del juego «Dale una vuelta», «Qué hacemos» (la panadería que se despierta al deslizar, en 4 pasos), la entrada al portfolio, el formulario guiado «Hablemos» y el pie con las hojas legales (Términos, Privacidad, Bases y Créditos). |
+| `index.html` | La portada. Desde el 16/12/2026 es la "web remix": ciudad 3D de noche (three.js guardado en `lib/`, sin depender de otro servidor), el ticket del juego «Dale una vuelta», «Qué hacemos» (la panadería que se despierta al deslizar, en 4 pasos), la entrada al portfolio, el formulario guiado «Hablemos» y el pie con las hojas legales (Términos, Privacidad, Bases y Créditos). |
 | `portfolio.html` | La ciudad VIRA en 3D: cada edificio es un proyecto. |
 | `vuelta.html` | El juego «Dale una vuelta» en página propia. |
 | `hablemos.js` | El formulario guiado que arma el mensaje de WhatsApp. El paso de presupuesto está apagado (`PRESUPUESTO = false`) hasta definir los rangos. |
@@ -121,7 +120,10 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 | `og.png` | Imagen de 1200×630 que aparece al compartir el link. |
 | `404.html` | Página para direcciones que no existen. |
 | `robots.txt` y `sitemap.xml` | Indicaciones para buscadores. |
-| `marca/`, `anuncios/`, `paginas-web/` | Una página por servicio, para aparecer en Google buscando cada servicio. Usan `servicio.css`. Si se agrega otra, sumarla a `sitemap.xml`. |
+| `lib/three-0.165.0/` | La biblioteca 3D (three.js, licencia MIT) que usan `index.html`, `portfolio.html` y `vuelta.html`. |
+| `logo-blanco.svg` | El logo de la barra de arriba: es una imagen común y no depende del 3D. |
+| `anuncios/` | Solo lleva a la portada: VIRA ya no ofrece anuncios pagos. |
+| `marca/`, `paginas-web/` | Una página por servicio, para aparecer en Google buscando cada servicio. Usan `servicio.css`. Si se agrega otra, sumarla a `sitemap.xml`. |
 | `_config.yml` | Le dice a GitHub Pages qué archivos **no** publicar (este `CLAUDE.md`, `LEEME.txt`). Las carpetas que empiezan con punto, como `.claude/`, tampoco se publican. Si se agrega un archivo interno, sumarlo a `exclude`. |
 | `CNAME` | Lo crea GitHub con el dominio. No borrarlo. |
 | `CLAUDE.md` | Este archivo. |

@@ -45,7 +45,11 @@
 .guia-aviso{flex:1;color:#ffb38a;font-size:14.5px}
 .guia-seguir{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--mandarina);color:var(--negro);font-weight:800;font-size:17px;transition:transform .15s cubic-bezier(.23,1,.32,1),opacity .2s}
 .guia-seguir:active{transform:scale(.97)}
-@media (max-width:640px){.guia-nav{min-height:76px}.guia-aviso{flex:1 1 100%;min-height:22px;order:3}.guia-ops,.guia-ops.chicas{grid-template-columns:1fr}.guia-campos{grid-template-columns:1fr}.guia-paso{min-height:0}.guia-nav{flex-wrap:wrap}.guia-seguir{flex:1;justify-content:center}.guia-aviso{order:3;flex-basis:100%}}
+@media (max-width:640px){.guia-nav{min-height:76px}.guia-aviso{flex:1 1 100%;min-height:22px;order:3}.guia-ops,.guia-ops.chicas{grid-template-columns:1fr}.guia-campos{grid-template-columns:1fr}.guia-paso{min-height:0}.guia-nav{flex-wrap:wrap}.guia-seguir{flex:1;justify-content:center}.guia-aviso{order:3;flex-basis:100%}.guia-aviso:empty{display:none}
+.guia{padding:20px 16px 0}.guia-barra{margin-bottom:18px}.guia-ops{gap:8px;margin-top:16px}
+.guia-op span{padding:12px 44px 12px 14px;border-radius:14px}.guia-op b{font-size:17px}.guia-op small{margin-top:3px;font-size:14px}.guia-op span::after{top:13px;right:13px}
+.guia-ops.inicio{grid-template-columns:1fr 1fr}.guia-ops.inicio small{display:none}.guia-ops.inicio .guia-op span{display:flex;align-items:center;min-height:60px;padding:8px 40px 8px 14px;box-sizing:border-box}.guia-ops.inicio .guia-op b{font-size:16px}.guia-ops.inicio .guia-op span::after{top:50%;margin-top:-10px}.guia-ops.inicio .guia-op:last-child:nth-child(odd){grid-column:1/-1}
+.guia-nav{position:sticky;bottom:0;z-index:2;min-height:0;gap:8px 14px;margin:16px -16px 0;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:#0d0f16;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 28px 28px}}
 `;
   document.head.append(st);
 })();
@@ -75,7 +79,7 @@
     atras.hidden = i === 0;
     seguir.textContent = p === "mensaje" ? "Escribinos por WhatsApp" : "Seguir";
     let h = "";
-    if (p === "que") h = `<fieldset><legend tabindex="-1">¿Qué necesitás?</legend><p class="sub">Elegí todo lo que te sirva. Después vemos el detalle.</p><div class="guia-ops">${SERVICIOS.map((s) => op("checkbox", "que", s.id, s.t, s.d, r.que.includes(s.id))).join("")}${op("checkbox", "que", "nose", "No sé por dónde empezar", "Te ayudamos a ver qué te conviene.", r.que.includes("nose"))}</div></fieldset>`;
+    if (p === "que") h = `<fieldset><legend tabindex="-1">¿Qué necesitás?</legend><p class="sub">Elegí todo lo que te sirva. Después vemos el detalle.</p><div class="guia-ops inicio">${SERVICIOS.map((s) => op("checkbox", "que", s.id, s.t, s.d, r.que.includes(s.id))).join("")}${op("checkbox", "que", "nose", "No sé por dónde empezar", "Te ayudamos a ver qué te conviene.", r.que.includes("nose"))}</div></fieldset>`;
     else if (p === "etapa") h = `<fieldset><legend tabindex="-1">¿En qué momento está tu negocio?</legend><div class="guia-ops">${ETAPAS.map((e) => op("radio", "etapa", e, e, "", r.etapa === e)).join("")}</div></fieldset>`;
     else if (p === "plata") h = `<fieldset><legend tabindex="-1">¿Tenés un presupuesto pensado?</legend><p class="sub">Es para orientarnos: lo vemos juntos por WhatsApp.</p><div class="guia-ops">${RANGOS.map((e) => op("radio", "plata", e, e, "", r.plata === e)).join("")}</div></fieldset>`;
     else if (p === "datos") h = `<fieldset><legend tabindex="-1">Contanos de vos.</legend><div class="guia-campos">
@@ -95,7 +99,7 @@
     void caja.offsetWidth;
     caja.classList.add("entra");
     if (enfocar) caja.querySelector("legend").focus({ preventScroll: true });
-    caja.style.minHeight = Math.max(parseFloat(caja.style.minHeight) || 0, caja.offsetHeight) + "px";
+    caja.style.minHeight = angosto.matches ? "" : Math.max(parseFloat(caja.style.minHeight) || 0, caja.offsetHeight) + "px";
     if (enfocar) {
       const g = caja.closest(".guia").getBoundingClientRect();
       if (g.top < 70 || g.bottom > innerHeight - 10) caja.closest(".guia").scrollIntoView({ block: "center", behavior: "auto" });
@@ -131,11 +135,12 @@
   const PRESUPUESTO = false, RANGOS = ["Todavía no sé"];
   const SERVICIOS = [
     { id: "marca", t: "Marca", d: "Nombre, logo, colores y todo lo que hace que te reconozcan.", det: [["Logo", "El símbolo y la forma de escribir tu nombre."], ["Colores y tipografías", "La paleta y las letras que usa tu marca en todo."], ["Manual de marca", "Una guía con las reglas para usar tu marca siempre igual: logo, colores, letras y ejemplos."], ["Diseño del cartel o la fachada", "Cómo se ve tu local por fuera, listo para mandar a hacer."], ["Diseño de papelería", "Tarjetas, etiquetas, bolsas y lo que entregás en mano."], ["Diseño de packaging", "Cajas, envases o envoltorios de tus productos."]], nota: "Nosotros hacemos el diseño. La impresión o la fabricación quedan por tu cuenta." },
-    { id: "anuncios", t: "Anuncios", d: "Que el barrio y la gente que buscás se entere.", det: [["Anuncios en Instagram y Facebook", "Publicidad paga para que te conozca gente nueva."], ["Diseño de carteles o vía pública", "Afiches y carteles para la calle, listos para imprimir."], ["Diseño de folletos", "Para repartir o dejar en el mostrador."], ["Campaña de lanzamiento", "Un conjunto de piezas para abrir o presentar algo nuevo."]], nota: "Nosotros hacemos el diseño. La impresión queda por tu cuenta." },
+    { id: "carteles", t: "Carteles y folletos", d: "Que el barrio y la gente que buscás se entere.", det: [["Diseño de carteles o vía pública", "Afiches y carteles para la calle, listos para imprimir."], ["Diseño de folletos", "Para repartir o dejar en el mostrador."], ["Piezas de lanzamiento", "Un conjunto de diseños para abrir o presentar algo nuevo."]], nota: "Nosotros hacemos el diseño. La impresión queda por tu cuenta." },
     { id: "redes", t: "Redes", d: "El plan y el diseño para que tus redes se vean bien.", nota: "Nosotros planeamos y diseñamos. Publicar y responder queda por tu cuenta.", det: [["Plan de contenido", "Qué publicar y cuándo, para que no tengas que pensarlo cada semana."], ["Diseño de posteos", "Las publicaciones que quedan en tu perfil."], ["Diseño de historias", "Piezas para lo que se ve por 24 horas."], ["Diseño para reels", "Portadas, textos y gráficos para tus videos cortos."], ["Plantillas editables", "Diseños base para que armes tus publicaciones vos."]], extra: { q: "¿Cuántas publicaciones por semana te imaginás?", ops: ["1 o 2", "3 o 4", "5 o más", "No sé todavía"] } },
     { id: "web", t: "Web", d: "Que te encuentren y te escriban desde el celular.", det: [["Una página para presentar mi negocio", "Quiénes son, qué hacen y cómo escribirles."], ["Tienda online", "Para vender tus productos por internet."], ["Agenda o reservas", "Que tus clientes reserven un horario solos."], ["Renovar la web que ya tengo", "Le damos una vuelta al diseño de tu web actual."]] }
   ];
   const ETAPAS = ["Estoy por abrir mi negocio", "Tengo un negocio pero todavía no tengo marca", "Tengo marca y quiero renovarla", "Ya tengo todo armado y quiero crecer"];
+  const angosto = matchMedia("(max-width:640px)");
   const $ = (id) => document.getElementById(id), caja = $("guia-paso"), barra = $("guia-avance"), atras = $("guia-atras"), seguir = $("guia-seguir"), aviso = $("guia-aviso");
   const r = { que: [], det: {}, frec: "", etapa: "", plata: "", nombre: "", negocio: "", link: "", mas: "", msj: "" };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -175,7 +180,8 @@
     const gq = r.que, gi = i, gm = r.msj;
     let mx = 0;
     caja.style.minHeight = "";
-    for (const q of [[], ["marca"], ["anuncios"], ["redes"], ["web"]]) {
+    if (angosto.matches) return;
+    for (const q of [[], ["marca"], ["carteles"], ["redes"], ["web"]]) {
       r.que = q;
       const n = pasos().length;
       for (let k = 0; k < n; k++) {
