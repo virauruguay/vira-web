@@ -345,12 +345,124 @@ canvas:active {
   }
 }
 </style>
+<style>.quieta,
+.cab .marca {
+  display: none;
+}
+.sin3d,
+.sin3d body {
+  height: auto;
+  overflow: visible;
+}
+.sin3d .lista,
+.sin3d .pista,
+.sin3d .ficha,
+.sin3d canvas {
+  display: none;
+}
+.sin3d .volver {
+  position: absolute;
+}
+.sin3d .cab {
+  position: static;
+  max-width: none;
+  padding: clamp(20px, 5vh, 48px) clamp(18px, 5vw, 64px) 0;
+}
+.sin3d .cab .marca {
+  display: block;
+  width: auto;
+  height: 30px;
+  margin: 7px 0 clamp(36px, 7vh, 64px);
+}
+.sin3d .cab p {
+  display: none;
+}
+.sin3d .quieta {
+  display: block;
+  padding: 32px clamp(18px, 5vw, 64px) 64px;
+}
+.quieta article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.quieta img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+.quieta h3 {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.quieta p {
+  margin: 8px 0 0;
+  color: var(--gris);
+}
+.quieta ul {
+  margin: 16px 0 0;
+  padding-left: 18px;
+}
+.quieta li {
+  margin: 4px 0;
+}
+.quieta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 22px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--negro);
+  font-weight: 700;
+  text-decoration: none;
+}
+.quieta a:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+.quieta .libre {
+  margin-top: clamp(48px, 9vh, 88px);
+  padding-top: clamp(32px, 6vh, 56px);
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.quieta .libre a {
+  background: var(--mandarina);
+}
+@media (max-width:760px) {
+  .quieta article {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<noscript><style>html, body { height: auto; overflow: visible; } .lista, .pista, .ficha { display: none; } .quieta { display: block; padding: 180px 18px 64px; }</style></noscript>
 <a class="volver" href="index.html">← Inicio</a>
 <header class="cab">
+  <img class="marca" src="logo-blanco.svg" width="900" height="247" alt="vira">
   <div class="eti">Portfolio</div>
   <h2>La ciudad VIRA.</h2>
   <p>Cada edificio es un negocio con el que trabajamos.</p>
 </header>
+<main class="quieta">
+  <article>
+    <img src="proyectos/egeo/inicio.webp" width="1200" height="773" loading="lazy" alt="Portada de la tienda online de Egeo Shop">
+    <div>
+      <h3>Egeo Shop</h3>
+      <p>Bazar y hogar · Montevideo</p>
+      <ul><li>Tienda online a medida en Shopify</li><li>Pensada primero para el celular</li><li>Categorías, combos y fichas de producto</li></ul>
+      <a href="https://egeoshopuy.com" target="_blank" rel="noopener">Ver la tienda →</a>
+    </div>
+  </article>
+  <div class="libre">
+    <h3>Tu negocio acá.</h3>
+    <a href="index.html#hablemos">Hablemos</a>
+  </div>
+</main>
 <nav class="lista" aria-label="Proyectos"><h4>Proyectos</h4><ol id="lista"></ol></nav>
 <div class="pista" id="pista">Arrastrá para mirar · tocá un edificio</div>
 <div class="ficha" id="ficha" role="dialog" aria-labelledby="f-t">
@@ -361,7 +473,7 @@ canvas:active {
 <script type="importmap">
 {"imports":{"three":"./lib/three-0.165.0/three.module.min.js","three/addons/":"./lib/three-0.165.0/jsm/"}}
 </script>
-<script type="module">import * as THREE from "three";
+<script type="module" onerror="document.documentElement.classList.add('sin3d')">import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -865,7 +977,13 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
   });
   for (const c of CLIENTES) c.img = c.logo ? await cargar(c.logo) : null;
   const simbolo = new Path2D(D);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (e) {
+    document.documentElement.classList.add("sin3d");
+    throw e;
+  }
   renderer.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.5 : 2));
   renderer.setSize(innerWidth, innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

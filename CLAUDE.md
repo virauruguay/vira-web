@@ -111,7 +111,7 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La portada. Desde el 16/12/2026 es la "web remix": ciudad 3D de noche (three.js guardado en `lib/`, sin depender de otro servidor), el ticket del juego «Dale una vuelta», «Qué hacemos» (la panadería que se despierta al deslizar, en 4 pasos), la entrada al portfolio, el formulario guiado «Hablemos» y el pie con las hojas legales (Términos, Privacidad, Bases y Créditos). |
-| `portfolio.html` | La ciudad VIRA en 3D: cada edificio es un proyecto. |
+| `portfolio.html` | La ciudad VIRA en 3D: cada edificio es un proyecto. Si el 3D falla, muestra una versión quieta (`.quieta`): al sumar un proyecto a `CLIENTES`, sumarlo también ahí. |
 | `vuelta.html` | El juego «Dale una vuelta» en página propia. |
 | `hablemos.js` | El formulario guiado que arma el mensaje de WhatsApp. El paso de presupuesto está apagado (`PRESUPUESTO = false`) hasta definir los rangos. |
 | `contacto.js` | El número de WhatsApp (`window.VIRA.numero`), confirmado por los dos socios. |
