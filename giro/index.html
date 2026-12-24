@@ -529,6 +529,7 @@ footer a:hover { color: #fff; }
       'Nominado: @' + negocio + '\n' +
       'Por qué: ' + porque +
       (origen ? '\nVino de: ' + origen : '');
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'nominar-enviado', title: 'Nominación enviada', event: true });
     if (window.VIRA && /^\d{8,15}$/.test(window.VIRA.numero)) {
       window.VIRA.abrirWhatsApp(texto);
       return;
@@ -542,5 +543,7 @@ footer a:hover { color: #fff; }
   });
 })();
 </script>
+<script>window.goatcounter={referrer:function(r){var m=/[?&]o=([a-z0-9-]{1,20})/i.exec(location.search);return m?'o='+m[1].toLowerCase():r}};</script>
+<script data-goatcounter="https://virauruguayaguanteviraaguanteuruguay.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
