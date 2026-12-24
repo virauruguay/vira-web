@@ -1,4 +1,4 @@
-/* Estilos compartidos de las páginas de servicio (/marca, /anuncios, /paginas-web) */
+/* Estilos compartidos de las páginas de servicio (/marca, /paginas-web) */
 :root{--azul:#2E43E0;--mandarina:#FF7A3D;--negro:#0B0B0F;--niebla:#EEF0FA;--blanco:#fff}
 *{box-sizing:border-box}
 html,body{margin:0}

@@ -359,7 +359,7 @@ canvas:active {
 </div>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}
+{"imports":{"three":"./lib/three-0.165.0/three.module.min.js","three/addons/":"./lib/three-0.165.0/jsm/"}}
 </script>
 <script type="module">import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -757,7 +757,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
       logo.style.display = "none";
       $("f-r").textContent = "Terreno disponible";
       $("f-t").textContent = "Tu negocio acá.";
-      $("f-l").replaceChildren(...["Marca, anuncios y sitio web", "Un solo equipo, trato directo con los socios"].map(li));
+      $("f-l").replaceChildren(...["Marca, redes y sitio web", "Un solo equipo, trato directo con los socios"].map(li));
       $("f-a").replaceChildren(Object.assign(document.createElement("a"), { className: "a2", href: "index.html#hablemos", textContent: "Hablemos" }));
       $("f-n").textContent = "";
     }
