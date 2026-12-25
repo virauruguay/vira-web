@@ -98,7 +98,7 @@ html {
   object-fit: cover;
 }
 .con-cartel .hero {
-  animation-delay: 5.2s;
+  animation-delay: 2.8s;
 }
 @media (prefers-reduced-motion:reduce) {
   *,
@@ -115,27 +115,27 @@ html {
 /* Cartel de entrada: todo en CSS (transform y opacity), para que siga fluido
    aunque el navegador esté armando la ciudad 3D. Las letras son dibujos, no
    dependen de que cargue ninguna tipografía. */
-.cartelon{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;animation:cartelon-fin 0s 6.1s forwards}
-.cartelon-fondo{position:absolute;inset:0 0 -2px;background:#2E43E0;animation:cartelon-sube 1.25s 4.7s cubic-bezier(.76,0,.24,1) both}
+.cartelon{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;animation:cartelon-fin 0s 3.5s forwards}
+.cartelon-fondo{position:absolute;inset:0 0 -2px;background:#2E43E0;animation:cartelon-sube 1.05s 2.4s cubic-bezier(.76,0,.24,1) both}
 .cartelon-letras{position:absolute;inset:0;display:grid;align-content:center;justify-content:center;font-size:min(18.4vw,27vh);--tam:1em}
 .cartelon b{position:relative;display:block;height:.88em}
 .cartelon i{position:absolute;top:0;height:1em}
-.cartelon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:cartelon-letra 4.95s calc(var(--n)*17ms + var(--k,0)*46ms) linear both}
+.cartelon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:cartelon-letra 2.7s calc(var(--n)*17ms + var(--k,0)*46ms) linear both}
 .cartelon .e0{fill:#fff}
 .cartelon .e1,.cartelon .e2,.cartelon .e3,.cartelon .e4{fill:none;stroke:#fff;stroke-width:17;animation-name:cartelon-estela}
 .cartelon .e1{--k:1;--o:1}.cartelon .e2{--k:2;--o:.85;stroke-width:10}.cartelon .e3{--k:3;--o:.65;stroke-width:8}.cartelon .e4{--k:4;--o:.45;stroke-width:6}
 @keyframes cartelon-letra{
   0%{transform:translateY(105vh);animation-timing-function:cubic-bezier(.16,1,.3,1)}
-  21%{transform:none}
-  69%{transform:none;animation-timing-function:cubic-bezier(.7,0,.75,.35)}
+  37%{transform:none}
+  63%{transform:none;animation-timing-function:cubic-bezier(.7,0,.75,.35)}
   100%{transform:translateY(-125vh)}
 }
 @keyframes cartelon-estela{
   0%{transform:translateY(105vh);opacity:var(--o);animation-timing-function:cubic-bezier(.16,1,.3,1)}
-  19%{opacity:0}
-  21%{transform:none;opacity:0}
-  69%{transform:none;opacity:0;animation-timing-function:cubic-bezier(.7,0,.75,.35)}
-  70%{opacity:var(--o)}
+  34%{opacity:0}
+  37%{transform:none;opacity:0}
+  63%{transform:none;opacity:0;animation-timing-function:cubic-bezier(.7,0,.75,.35)}
+  64%{opacity:var(--o)}
   100%{transform:translateY(-125vh);opacity:var(--o)}
 }
 @keyframes cartelon-sube{to{transform:translateY(-101%)}}
