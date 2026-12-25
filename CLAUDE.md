@@ -110,13 +110,16 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 ### Archivos
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La portada. Desde el 16/12/2026 es la "web remix": ciudad 3D de noche (three.js guardado en `lib/`, sin depender de otro servidor), el ticket del juego «Dale una vuelta», «Qué hacemos» (la panadería que se despierta al deslizar, en 4 pasos), la entrada al portfolio, el formulario guiado «Hablemos» y el pie con las hojas legales (Términos, Privacidad, Bases y Créditos). |
+| `index.html` | La portada. Desde el 25/12/2026: cartel azul de entrada (3,5 s, una vez por visita), la ciudad de noche en video con lluvia en vivo, el ticket del juego «Dale una vuelta», «Qué hacemos» (la panadería que se despierta al deslizar, en 4 pasos), la entrada al portfolio, el formulario guiado «Hablemos» y el pie con las hojas legales (Términos, Privacidad, Bases y Créditos). |
 | `portfolio.html` | La ciudad VIRA en 3D: cada edificio es un proyecto. Si el 3D falla, muestra una versión quieta (`.quieta`): al sumar un proyecto a `CLIENTES`, sumarlo también ahí. |
 | `vuelta.html` | El juego «Dale una vuelta» en página propia. |
 | `hablemos.js` | El formulario guiado que arma el mensaje de WhatsApp. El paso de presupuesto está apagado (`PRESUPUESTO = false`) hasta definir los rangos. |
 | `contacto.js` | El número de WhatsApp (`window.VIRA.numero`), confirmado por los dos socios. |
-| `intro.mp4` | La pantalla de carga: el logo de vidrio, una vez por visita. |
-| `modelos/` | Autos, camión, taxi y personas en 3D. Licencias y autores en la hoja de Créditos. |
+| `video/`, `img/`, `lluvia.js` | La portada: el video de la ciudad (12 s en bucle, uno ancho y uno alto para celular), su foto fija y la lluvia que se dibuja encima. |
+| `juego.js` | El juego dentro de la portada. Se baja, junto con three.js, recién cuando alguien se acerca al ticket. |
+| `panaderia.css`, `panaderia.js` | La sección «Qué hacemos». |
+| `fuentes/` | Figtree, Modak y Anton guardadas acá, con sus licencias. Modak y Anton son solo para la panadería de ejemplo. |
+| `filmar/` | No se publica. La ciudad 3D original, sus modelos y el programa que la filma. Para cambiar la ciudad: editar `filmar/ciudad.js` y correr `bash filmar/filmar.sh`, que rehace los videos y las fotos (tarda unos 7 minutos). Licencias y autores de los modelos en la hoja de Créditos. |
 | `og.png` | Imagen de 1200×630 que aparece al compartir el link. |
 | `404.html` | Página para direcciones que no existen. |
 | `robots.txt` y `sitemap.xml` | Indicaciones para buscadores. |
@@ -128,18 +131,13 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 | `CNAME` | Lo crea GitHub con el dominio. No borrarlo. |
 | `CLAUDE.md` | Este archivo. |
 
-### Cómo está armada la web remix
-- Los archivos que se suben no llevan comentarios internos: la versión de trabajo, comentada, vive en el artefacto «VIRA remix, web» de Claude. Cambiar ahí y volver a generar los archivos limpios.
-- La ciudad se pausa cuando no se ve y en el celular baja la calidad (30 cuadros por segundo, menos lluvia y reflejos).
-- Si el navegador no tiene WebGL, la portada muestra una versión quieta en vez de trabarse.
-- Respeta `prefers-reduced-motion`: sin animaciones de botones, apariciones ni pantalla de carga.
-
-### Propuestas de portada (elegida la A, sin publicar)
-El 25/12/2026 se eligió la A; falta la autorización para publicarla. No se publican: están en `exclude` de `_config.yml` y la portada actual no cambió.
-- `propuesta-a/`: la web de siempre, con el cartel azul de entrada y la panadería rediseñada. **La portada ya no arma la ciudad en 3D en el celular del visitante:** muestra un video de 12 s en bucle de esa misma ciudad (`video/`), con la lluvia dibujada en vivo encima (`lluvia.js`). El juego y three.js se bajan recién cuando alguien se acerca al ticket.
-  - `propuesta-a/filmar/`: la ciudad 3D original y el programa que la filma. La web no usa esta carpeta. Para cambiar algo de la ciudad: editar `filmar/ciudad.js` y correr `bash filmar.sh`, que rehace los videos y las fotos. Al publicar la propuesta, sumarla al `exclude` de `_config.yml`.
-- `propuesta-b/`: portada nueva sin 3D. El símbolo de puntos se hace girar y el visitante escribe el nombre de su negocio para verlo en carteles, afiches y una web.
-- Para publicar una, pasarla a la raíz, cambiar las rutas `../`, sacar las dos del `exclude` y borrar la que no se use.
+### Cómo está armada la portada
+- Se edita acá, en el repositorio. El artefacto «VIRA remix, web» de Claude es de la versión anterior.
+- **La ciudad no se arma en 3D en el celular del visitante:** es un video de esa misma ciudad, para que se mueva antes de que suba el cartel. El video y la lluvia se pausan cuando no se ven.
+- Si el navegador no deja reproducir el video, queda la foto de la ciudad.
+- Quien entra con un enlace directo a una sección (`/#hablemos`) no ve el cartel.
+- Respeta `prefers-reduced-motion`: sin cartel, video, lluvia ni apariciones.
+- El 25/12/2026 se eligió esta versión (la «A») entre dos propuestas. La «B», sin ciudad, no se publicó.
 
 ### Contacto en la web
 Se configura en la constante `CONTACTO`, al principio del `<script>` principal de `index.html`:
@@ -153,7 +151,7 @@ const CONTACTO = { whatsapp: '598XXXXXXXX', email: 'vira.uruguay@gmail.com', ins
 - Los íconos de contacto (mail, Instagram, WhatsApp) aparecen solos según lo que esté cargado.
 
 ### Reglas para editar la web
-1. Antes de cambiar algo, **buscar la parte puntual** en `index.html` en vez de leer el archivo entero: pesa unos 670 KB por los logos embebidos.
+1. Antes de cambiar algo, **buscar la parte puntual** en `index.html` en vez de leer el archivo entero: pesa unos 220 KB.
 2. Mantener todo en español rioplatense y en la voz de la marca.
 3. No inventar datos (ver la regla de oro).
 4. Respetar la paleta, los contrastes y las zonas de toque de 44 px.

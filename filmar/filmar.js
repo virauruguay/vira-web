@@ -3,13 +3,13 @@
 // Después: ver filmar.sh, que arma el bucle y los comprime.
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
 const [, , cual, sal, ini = "0", dur = "13", fps = "30", esc = "1"] = process.argv;
-const [W, H] = cual === "alta" ? [720, 1560] : [1600, 900], RAIZ = path.join(__dirname, "../.."), BUCLE = 12;
+const [W, H] = cual === "alta" ? [720, 1560] : [1600, 900], RAIZ = path.join(__dirname, ".."), BUCLE = 12;
 const cambios = [
   // la pantalla gigante se mueve con períodos que entran justos en los 12 s del bucle
   ["sx = aspecto*0.58 + sin(t*0.07)*aspecto*0.22", cual === "alta" ? "sx = aspecto*0.54 + sin(t*0.5236)*aspecto*0.04" : "sx = aspecto*0.58 + sin(t*0.5236)*aspecto*0.08"],
   ["t*0.35", "t*0.5236"], ["t*0.6), cerca", "t*0.5236), cerca"],
   [/const movil = [^\n]*/, "const movil = false;"],
-  ['"img/egeo.webp"', '"egeo.webp"'], ['"../modelos/"', '"../../modelos/"'],
+  ['"img/egeo.webp"', '"egeo.webp"'],
   ["renderer.setPixelRatio(Math.min(devicePixelRatio, movil ? 1 : 1.6))", `renderer.setPixelRatio(${esc})`],
   ["    s.add(lluvia);", ""], // la lluvia va en vivo, arriba del video
   ['      if (h.tipo !== "camina") continue;', '      if (window.__poner || h.tipo !== "camina") continue;'],
@@ -22,7 +22,7 @@ const cambios = [
 const tipos = { js: "text/javascript", html: "text/html", webp: "image/webp", woff2: "font/woff2", css: "text/css" };
 const srv = http.createServer((q, r) => {
   const p = path.join(RAIZ, decodeURIComponent(q.url.split("?")[0]));
-  if (q.url === "/propuesta-a/filmar/") {
+  if (q.url === "/filmar/") {
     r.setHeader("content-type", "text/html");
     return r.end(`<style>@font-face{font-family:Figtree;src:url(../fuentes/figtree.woff2);font-weight:300 900}@font-face{font-family:Anton;src:url(../fuentes/anton.woff2)}body{margin:0}</style><script type="importmap">{"imports":{"three":"/lib/three-0.165.0/three.module.min.js","three/addons/":"/lib/three-0.165.0/jsm/"}}</script><section id="inicio"></section><div id="grano"></div><script type="module" src="ciudad.js"></script>`);
   }
@@ -40,7 +40,7 @@ const srv = http.createServer((q, r) => {
   g.on("pageerror", (e) => console.log("ERR", e.message));
   // mismo azar siempre, para que la ciudad salga siempre igual
   await g.addInitScript(() => { let s = 11; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; });
-  await g.goto(`http://localhost:${srv.address().port}/propuesta-a/filmar/`);
+  await g.goto(`http://localhost:${srv.address().port}/filmar/`);
   await g.waitForFunction(() => window.__frame);
   await g.waitForTimeout(4000); // autos y personas
   await g.evaluate(([ini]) => { window.__t = performance.now() + 1000; __frame(__t); for (let i = 0; i < ini * 30; i++) __frame(__t += 1000 / 30); }, [+ini]);
