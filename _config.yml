@@ -1,6 +1,8 @@
 exclude:
   - CLAUDE.md
   - LEEME.txt
+  - propuesta-a
+  - propuesta-b
   - _config.yml
   - Gemfile
   - Gemfile.lock
