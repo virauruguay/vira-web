@@ -1,6 +1,7 @@
 exclude:
   - CLAUDE.md
   - LEEME.txt
+  - filmar
   - _config.yml
   - Gemfile
   - Gemfile.lock
