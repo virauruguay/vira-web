@@ -134,8 +134,8 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 - Si el navegador no tiene WebGL, la portada muestra una versión quieta en vez de trabarse.
 - Respeta `prefers-reduced-motion`: sin animaciones de botones, apariciones ni pantalla de carga.
 
-### Propuestas de portada (sin decidir)
-Dos copias para que los socios elijan. No se publican: están en `exclude` de `_config.yml` y la portada actual no cambió.
+### Propuestas de portada (elegida la A, sin publicar)
+El 25/12/2026 se eligió la A; falta la autorización para publicarla. No se publican: están en `exclude` de `_config.yml` y la portada actual no cambió.
 - `propuesta-a/`: la web de siempre, con el cartel azul de entrada, una foto de la ciudad mientras carga el 3D y la panadería rediseñada.
 - `propuesta-b/`: portada nueva sin 3D. El símbolo de puntos se hace girar y el visitante escribe el nombre de su negocio para verlo en carteles, afiches y una web.
 - Para publicar una, pasarla a la raíz, cambiar las rutas `../`, sacar las dos del `exclude` y borrar la que no se use.
