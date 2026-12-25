@@ -88,7 +88,7 @@
     tel.style.transform = `translateY(${((1 - te) * 150 + suave(tramo(p, .885, .94)) * 150).toFixed(2)}%) rotate(${mez(14, 0, te).toFixed(2)}deg)`;
     tel.style.visibility = te && va < 1 ? "visible" : "hidden";
     pubs.forEach((el, i) => {
-      const k = sale(tramo(p, .555 + i * .009, .595 + i * .009));
+      const k = sale(tramo(p, .555 + i * .007, .595 + i * .007));
       el.style.opacity = Math.min(1, k * 2);
       el.style.transform = `scale(${mez(.7, 1, k).toFixed(3)})`;
     });

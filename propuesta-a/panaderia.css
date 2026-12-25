@@ -47,7 +47,7 @@
 .qh-perfil .av svg{height:3.4em}
 .qh-perfil b{font-weight:800;font-size:1.25em;letter-spacing:-.02em;align-self:end}
 .qh-perfil span{align-self:start;font-size:1em;color:#6d5558}
-.qh-red{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:2px;flex:1;min-height:0}
+.qh-red{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((100cqw - 4px)*5/12);gap:2px;align-content:start;flex:1;min-height:0;overflow:hidden}
 .qh-red svg{display:block;width:100%;height:100%}
 .qh-tienda{background:var(--crema);color:var(--bordo)}
 .qh-tienda header{display:flex;align-items:center;justify-content:space-between;padding:2.3em 1.4em .5em;background:var(--rosa)}

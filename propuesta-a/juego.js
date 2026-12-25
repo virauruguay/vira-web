@@ -333,4 +333,6 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
     }
     requestAnimationFrame(frame);
   })(prev);
+  // se baja al tocar el ticket: si el cartel ya se abrió, se entera acá
+  if (cartel.classList.contains("listo")) dispatchEvent(new Event("cartel-abre"));
 }

@@ -136,7 +136,8 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 
 ### Propuestas de portada (elegida la A, sin publicar)
 El 25/12/2026 se eligió la A; falta la autorización para publicarla. No se publican: están en `exclude` de `_config.yml` y la portada actual no cambió.
-- `propuesta-a/`: la web de siempre, con el cartel azul de entrada, una foto de la ciudad mientras carga el 3D y la panadería rediseñada.
+- `propuesta-a/`: la web de siempre, con el cartel azul de entrada y la panadería rediseñada. **La portada ya no arma la ciudad en 3D en el celular del visitante:** muestra un video de 12 s en bucle de esa misma ciudad (`video/`), con la lluvia dibujada en vivo encima (`lluvia.js`). El juego y three.js se bajan recién cuando alguien se acerca al ticket.
+  - `propuesta-a/filmar/`: la ciudad 3D original y el programa que la filma. La web no usa esta carpeta. Para cambiar algo de la ciudad: editar `filmar/ciudad.js` y correr `bash filmar.sh`, que rehace los videos y las fotos. Al publicar la propuesta, sumarla al `exclude` de `_config.yml`.
 - `propuesta-b/`: portada nueva sin 3D. El símbolo de puntos se hace girar y el visitante escribe el nombre de su negocio para verlo en carteles, afiches y una web.
 - Para publicar una, pasarla a la raíz, cambiar las rutas `../`, sacar las dos del `exclude` y borrar la que no se use.
 
