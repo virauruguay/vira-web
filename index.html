@@ -253,6 +253,23 @@ nav.solida {
   nav .giro {
     padding: 10px 12px;
     font-size: 15px;
+    white-space: nowrap;
+  }
+}
+@media (max-width:380px) {
+  nav:has(.giro:not([hidden])) {
+    gap: 8px;
+  }
+  nav:has(.giro:not([hidden])) .logo {
+    height: 22px;
+  }
+  nav .giro {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+  nav:has(.giro:not([hidden])) .wa {
+    padding: 10px 12px;
+    font-size: 14px;
   }
 }
 .velo {
