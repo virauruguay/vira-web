@@ -226,6 +226,21 @@ form .boton { justify-self: start; }
 .estado .boton { margin-top: 18px; font-size: 16px; }
 .estado pre { white-space: pre-wrap; font: 500 16px/1.5 Figtree, system-ui, sans-serif; background: #fff; border-radius: 16px; padding: 14px 16px; }
 
+/* Pedí que te nominen */
+.pedir h2 { font-style: italic; }
+.caminos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; align-items: stretch; }
+.camino { display: flex; flex-direction: column; border-radius: 28px; padding: clamp(24px, 3vw, 34px); background: var(--noche); border: 1px solid var(--linea); }
+.camino.claro { background: var(--niebla); color: var(--negro); border-color: var(--niebla); }
+.camino h3 { margin: 0 0 10px; font-weight: 800; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; letter-spacing: -.03em; }
+.camino p { margin: 0 0 20px; color: #C9CBD8; }
+.camino.claro p { color: #45454A; }
+.camino.claro p.error { color: #B3261E; margin: 6px 0 0; }
+.camino ol { margin: 0 0 24px; padding-left: 22px; color: #D0D2DE; }
+.camino li { margin: 8px 0; }
+.camino .fila { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 20px; }
+.camino.claro .sec { color: var(--negro); border-color: rgba(11, 11, 15, .35); }
+.pedir .cuando { max-width: 60ch; }
+
 /* Cómo elegimos y bases */
 .eleccion .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
 .criterios { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; align-content: start; }
@@ -258,7 +273,7 @@ footer a:hover { color: #fff; }
 
 @media (max-width: 880px) {
   .portada .wrap, .nominar .wrap, .eleccion .wrap { grid-template-columns: minmax(0, 1fr); }
-  .premio, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .premio, .pasos, .caminos { grid-template-columns: minmax(0, 1fr); }
   .premio article { min-height: 0; }
   .premio h3 { margin-top: 18px; }
   .tarjeta { width: min(78vw, 330px); }
@@ -391,6 +406,36 @@ footer a:hover { color: #fff; }
     </div>
   </section>
 
+  <section class="bloque pedir" id="pedir" aria-labelledby="t-pedir">
+    <div class="wrap">
+      <h2 id="t-pedir" class="aparece">¿Es tu negocio?<br>Pedí que te nominen.</h2>
+      <div class="caminos">
+        <div class="camino claro">
+          <h3>Por WhatsApp</h3>
+          <p>Poné tu usuario y te armamos el mensaje, con un link que ya lleva tu negocio cargado.</p>
+          <label for="mio">Instagram de tu negocio</label>
+          <input type="text" id="mio" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@tunegocio" maxlength="80" aria-describedby="e-mio">
+          <p class="error" id="e-mio" role="alert"></p>
+          <div class="fila">
+            <button class="boton" type="button" id="pedir-wa">Pedir que me nominen</button>
+            <button class="boton sec" type="button" id="pedir-copiar">Copiar mi link</button>
+          </div>
+        </div>
+        <div class="camino">
+          <h3>En tus historias</h3>
+          <p>Así lo ven tus seguidores.</p>
+          <ol>
+            <li>Abrí nuestro reel del giro gratis.</li>
+            <li>Tocá el avioncito y elegí «Agregar a tu historia».</li>
+            <li>Sumá el sticker de enlace y pegá tu link.</li>
+          </ol>
+          <div class="fila"><a class="boton sec" id="ver-reel" href="https://instagram.com/vira.uruguay" rel="noopener">Abrir el reel</a></div>
+        </div>
+      </div>
+      <p class="cuando">Compartirlo es opcional y no da ventaja. Para que una nominación valga, quien te nomina tiene que seguirnos y completar el formulario.</p>
+    </div>
+  </section>
+
   <section class="bloque eleccion" aria-labelledby="t-eleccion">
     <div class="wrap">
       <div>
@@ -467,6 +512,10 @@ footer a:hover { color: #fff; }
     a.addEventListener('click', function () { document.getElementById('bases-completas').open = true; });
   });
 
+  // Cuando salga el reel, pegar acá su dirección. Vacío: abre el perfil.
+  var REEL = '';
+  if (REEL) document.getElementById('ver-reel').href = REEL;
+
   var ABRE = new Date('2027-01-04T19:30:00-03:00');
   var CIERRA = new Date('2027-01-17T23:59:59-03:00');
   var prueba = /[?&]prueba=1/.test(location.search);
@@ -474,8 +523,9 @@ footer a:hover { color: #fff; }
   var form = document.getElementById('form');
   var estado = document.getElementById('estado');
 
+  var pedir = document.getElementById('pedir');
   function avisar(texto) {
-    form.hidden = true; estado.hidden = false; estado.textContent = texto;
+    form.hidden = true; pedir.hidden = true; estado.hidden = false; estado.textContent = texto;
     var a = document.createElement('a');
     a.className = 'boton'; a.href = 'https://instagram.com/vira.uruguay'; a.rel = 'noopener';
     a.textContent = 'Seguir a @vira.uruguay';
@@ -495,6 +545,40 @@ footer a:hover { color: #fff; }
   });
   ['sigo', 'bases'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', function () { marcar('checks', ''); });
+  });
+
+  // Link de invitación: /giro/?para=usuario deja cargado a quién nominar.
+  var para = (function () {
+    var m = /[?&]para=([^&#]+)/.exec(location.search);
+    try { return m ? usuario(decodeURIComponent(m[1])) : ''; } catch (e) { return ''; }
+  })();
+  if (valido(para)) {
+    document.getElementById('negocio').value = '@' + para;
+    document.getElementById('t-form').textContent = 'Nominá a @' + para + '.';
+    document.getElementById('t-form').style.cssText = 'font-size:clamp(34px,5vw,68px);overflow-wrap:anywhere';
+  }
+
+  var mio = document.getElementById('mio');
+  mio.addEventListener('input', function () { marcar('mio', ''); });
+  function linkMio() {
+    var u = usuario(mio.value);
+    if (!valido(u)) { marcar('mio', 'Escribí el usuario de Instagram de tu negocio, por ejemplo @tunegocio.'); mio.focus(); return ''; }
+    return 'https://vira.com.uy/giro/?para=' + encodeURIComponent(u) + '&o=pedido#nominar';
+  }
+  function contar(que, titulo) {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: que, title: titulo, event: true });
+  }
+  document.getElementById('pedir-wa').addEventListener('click', function () {
+    var l = linkMio(); if (!l) return;
+    contar('pedir-whatsapp', 'Pidió que lo nominen por WhatsApp');
+    window.open('https://wa.me/?text=' + encodeURIComponent('¡Hola! Quiero ganarme una web gratis para mi negocio. ¿Me nominás? Seguí a @vira.uruguay y completá esto, es un minuto:\n' + l), '_blank', 'noopener');
+  });
+  document.getElementById('pedir-copiar').addEventListener('click', function () {
+    var l = linkMio(), b = this; if (!l) return;
+    contar('pedir-copiar', 'Copió su link');
+    function listo() { b.textContent = '¡Copiado!'; setTimeout(function () { b.textContent = 'Copiar mi link'; }, 2200); }
+    function aMano() { window.prompt('Copiá tu link:', l); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(l).then(listo, aMano); else aMano();
   });
 
   var origen = (function () {
