@@ -1,0 +1,103 @@
+/* Páginas de servicio (/diseno-de-paginas-web/ y /diseno-de-logo/). Mismo estilo que la portada. */
+@font-face{font-family:Figtree;src:url(/fuentes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--azul:#2E43E0;--mandarina:#FF7A3D;--negro:#0B0B0F;--claro:#C9CCDA;--linea:#23252f;--lado:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{background:#06070b;scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+::selection{background:var(--mandarina);color:var(--negro)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mandarina);outline-offset:3px}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+p{text-wrap:pretty}
+.ancho{max-width:1240px;margin:0 auto;padding-inline:var(--lado)}
+
+/* Barra */
+.barra{position:fixed;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:26px;padding:20px var(--lado);background:rgba(7,8,13,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.barra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.barra a:first-child{margin-right:auto}
+.barra img{height:30px;width:auto}
+.barra .wa{background:var(--mandarina);color:var(--negro);padding:0 18px;border-radius:999px}
+
+/* Botones */
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.b1,.b2{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s cubic-bezier(.23,1,.32,1)}
+.b1{background:var(--mandarina);color:var(--negro)}
+.b2{border:1px solid rgba(255,255,255,.4)}
+.b1:active,.b2:active{transform:scale(.97)}
+@media (hover:hover){.b2:hover{border-color:#fff}.barra a:not(.wa):hover{text-decoration:underline;text-underline-offset:5px}}
+
+/* Entrada */
+.entrada{padding-top:clamp(112px,15vh,150px);padding-bottom:clamp(56px,9vh,104px);background:radial-gradient(60% 70% at 78% 45%,rgba(46,67,224,.42),rgba(46,67,224,0) 72%)}
+.entrada .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(32px,5vw,72px)}
+h1{font-size:clamp(42px,5.4vw,80px);line-height:.96;letter-spacing:-.04em}
+.bajada{margin-top:18px;max-width:40ch;font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:#e4e6f0}
+.nota{margin-top:12px;font-size:14px;color:#a4a7b8}
+
+/* Capturas de Egeo */
+.pantallas{position:relative;margin:0;padding:0 0 11% 0}
+.compu{border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.celu{position:absolute;right:-8px;bottom:0;width:27%;border:5px solid #15161d;border-radius:22px;box-shadow:0 24px 44px rgba(0,0,0,.55)}
+
+/* Antes y después */
+.vuelta{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:1600/930;--p:12%;touch-action:pan-y}
+.vuelta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.vuelta .despues{clip-path:inset(0 0 0 var(--p))}
+.vuelta::after{content:"";position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.vuelta .manija{position:absolute;left:var(--p);top:72%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:var(--negro);display:grid;place-items:center;pointer-events:none;z-index:1;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.vuelta input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.vuelta:focus-within{outline:3px solid var(--mandarina);outline-offset:3px}
+
+/* Secciones */
+.tramo{padding-block:clamp(64px,10vh,112px);border-top:1px solid #1e2029}
+h2{font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.04em}
+h2+p{margin-top:18px;max-width:60ch;color:var(--claro);font-size:clamp(17px,1.4vw,20px)}
+.dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}
+.lista>div{padding:22px 0;border-bottom:1px solid var(--linea)}
+.lista>div:first-child{padding-top:4px}
+.lista>div:last-child{border:0}
+.lista dt{font-weight:800;font-size:clamp(20px,1.8vw,25px);line-height:1.2;letter-spacing:-.02em}
+.lista dd{margin-top:6px;max-width:62ch;color:var(--claro)}
+.lista a,.enlace{font-weight:700;color:#fff;text-underline-offset:4px;text-decoration-color:var(--mandarina);text-decoration-thickness:2px}
+.pasos{padding:0;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-bottom:1px solid var(--linea);color:var(--claro)}
+.pasos li:first-child{padding-top:4px}
+.pasos li:last-child{border:0}
+.pasos li::before{content:counter(p);grid-row:span 2;font-weight:800;font-size:40px;line-height:.9;color:var(--mandarina)}
+.pasos h3{color:#fff;font-size:clamp(20px,1.8vw,25px);line-height:1.2;letter-spacing:-.02em}
+.pasos p{margin-top:6px;max-width:60ch}
+
+/* Dos opciones, lado a lado, sobre azul */
+.azul{background:var(--azul);border:0}
+.azul h2+p,.azul p{color:#fff}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:44px}
+.opciones h3{font-size:clamp(24px,2.4vw,34px);line-height:1.1;letter-spacing:-.03em}
+.opciones p{margin-top:10px;max-width:48ch}
+
+/* Trabajo real */
+.caso{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(14px,2vw,28px);margin-top:44px;align-items:start}
+.caso figure{margin:0}
+.caso img{border-radius:14px;width:100%}
+.caso .alto{aspect-ratio:390/720;object-fit:cover;object-position:top}
+.caso figcaption{margin-top:10px;font-size:14px;color:#a4a7b8}
+
+/* Cierre y pie */
+.cierre{text-align:center}
+.cierre h2{font-size:clamp(44px,7vw,104px)}
+.cierre h2+p{margin-inline:auto;max-width:44ch}
+.cierre .btns{justify-content:center}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;padding-block:22px 32px;border-top:1px solid #1e2029;font-size:14px;color:#9a9cab}
+.pie p{padding:12px 0}
+.pie nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.pie a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.pie a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:860px){
+  .barra a:not(.wa):not(:first-child){display:none}
+  .entrada .ancho,.dos{grid-template-columns:minmax(0,1fr)}
+  .opciones{grid-template-columns:1fr}
+  .vuelta{aspect-ratio:1/1}
+  .vuelta img{object-position:25% 50%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b1,.b2{transition:none}}
