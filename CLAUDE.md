@@ -125,6 +125,7 @@ Se exploraron 11 estilos alrededor del logo. Rol de cada uno en el sistema:
 | `robots.txt` y `sitemap.xml` | Indicaciones para buscadores. |
 | `lib/three-0.165.0/` | La biblioteca 3D (three.js, licencia MIT) que usan `index.html`, `portfolio.html` y `vuelta.html`. |
 | `logo-blanco.svg` | El logo de la barra de arriba: es una imagen común y no depende del 3D. |
+| `diseno-de-paginas-web/`, `diseno-de-logo/`, `servicio.css` | Páginas para que encuentre a VIRA quien busca el servicio y no el nombre (desde el 30/12/2026). El título habla del servicio, no de «VIRA», para no competirle a la portada. No usan las direcciones viejas porque esas están retiradas de Google. La panadería del antes y después es la de ejemplo de la portada. |
 | `anuncios/`, `marca/`, `paginas-web/` | Solo llevan a la portada. Eran las páginas por servicio de la web anterior; se sacaron el 29/12/2026 porque salían en Google antes que la portada. No borrar las carpetas ni bloquearlas en `robots.txt`: así Google ve que ahora van a la portada. |
 | `_config.yml` | Le dice a GitHub Pages qué archivos **no** publicar (este `CLAUDE.md`, `LEEME.txt`). Las carpetas que empiezan con punto, como `.claude/`, tampoco se publican. Si se agrega un archivo interno, sumarlo a `exclude`. |
 | `CNAME` | Lo crea GitHub con el dominio. No borrarlo. |

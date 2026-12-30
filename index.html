@@ -1201,13 +1201,15 @@ nav.solida {
   flex-wrap: wrap;
   gap: 8px 22px;
 }
-.legal button {
+.legal button,
+.legal .enlaces a {
   all: unset;
   cursor: pointer;
   color: #9a9cab;
   transition: color .15s;
 }
-.legal button:hover {
+.legal button:hover,
+.legal .enlaces a:hover {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1282,7 +1284,8 @@ nav.solida {
   cursor: pointer;
 }
 .hoja-cerrar:focus-visible,
-.legal button:focus-visible {
+.legal button:focus-visible,
+.legal .enlaces a:focus-visible {
   outline: 2px solid #FF7A3D;
   outline-offset: 3px;
 }
@@ -1616,6 +1619,7 @@ nav.solida {
 <script src="hablemos.js"></script>
   <footer class="legal">
     <div><p>© 2026 VIRA · Publicidad con otra vuelta · Uruguay</p></div>
+    <div class="enlaces" role="navigation" aria-label="Servicios"><a href="/diseno-de-paginas-web/">Páginas web</a><a href="/diseno-de-logo/">Diseño de logo</a></div>
     <div class="enlaces" role="navigation" aria-label="Legal"><button data-legal="terminos">Términos y condiciones</button><button data-legal="privacidad">Privacidad</button><button data-legal="bases">Bases del juego</button><button data-legal="creditos">Créditos</button></div>
   </footer>
 </section>
